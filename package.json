@@ -1,0 +1,111 @@
+{
+  "name": "myblog-website",
+  "workspaces": [
+    "API",
+    "UI"
+  ],
+  "scripts": {
+    "docker:up": "docker-compose -p myblog up -d",
+    "docker:down": "docker-compose -p myblog down",
+    "docker:restart": "docker-compose -p myblog restart",
+    "docker:reset": "docker-compose -p myblog down -v && docker-compose -p myblog up -d"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "eslint": "catalog:lint",
+    "eslint-config-prettier": "catalog:lint",
+    "eslint-plugin-prettier": "catalog:lint",
+    "eslint-plugin-vue": "catalog:lint",
+    "globals": "catalog:lint",
+    "prettier": "catalog:lint",
+    "typescript-eslint": "catalog:lint"
+  },
+  "catalog": {
+    "typescript": "~6.0.2",
+    "vue": "^3.5.34",
+    "vite": "^8.0.12"
+  },
+  "catalogs": {
+    "core": {
+      "typescript": "~6.0.2",
+      "vue": "^3.5.34",
+      "vite": "^8.0.12"
+    },
+    "backend": {
+      "fastify": "^5.8.5",
+      "express": "^5.2.1",
+      "bcryptjs": "^3.0.3",
+      "compression": "^1.8.1",
+      "cors": "^2.8.6",
+      "dayjs": "^1.11.20",
+      "dompurify": "^3.4.5",
+      "dotenv": "^17.4.2",
+      "express-rate-limit": "^8.5.2",
+      "express-slow-down": "^3.1.0",
+      "express-validator": "^7.3.2",
+      "helmet": "^8.2.0",
+      "jsdom": "^29.1.1",
+      "jsonwebtoken": "^9.0.3",
+      "lodash": "^4.18.1",
+      "marked": "^18.0.4",
+      "morgan": "^1.10.1",
+      "multer": "^2.1.1",
+      "mysql2": "^3.22.3",
+      "nodemailer": "^8.0.8",
+      "sequelize": "^6.37.8",
+      "sharp": "^0.34.5",
+      "slugify": "^1.6.9"
+    },
+    "ui": {
+      "lucide-vue-next": "^1.0.0"
+    },
+    "styling": {
+      "tailwindcss": "^4.3.0",
+      "@tailwindcss/vite": "^4.3.0"
+    },
+    "graphics": {
+      "three": "^0.184.0",
+      "@types/three": "^0.184.1"
+    },
+    "animation": {
+      "animejs": "^4.4.1",
+      "powerglitch": "^2.5.0"
+    },
+    "build": {
+      "@vitejs/plugin-vue": "^6.0.6",
+      "@vue/tsconfig": "^0.9.1",
+      "jiti": "^2.7.0",
+      "vue-tsc": "^3.2.8"
+    },
+    "types": {
+      "@types/bun": "latest",
+      "@types/node": "^24.12.3"
+    },
+    "lint": {
+      "eslint": "^10.4.0",
+      "eslint-config-prettier": "10.1.8",
+      "eslint-plugin-prettier": "5.5.5",
+      "eslint-plugin-vue": "^10.9.1",
+      "globals": "^17.6.0",
+      "prettier": "3.8.3",
+      "typescript-eslint": "^8.59.4"
+    },
+    "backend-types": {
+      "@types/bcryptjs": "^3.0.0",
+      "@types/compression": "^1.8.1",
+      "@types/cors": "^2.8.19",
+      "@types/express": "^5.0.6",
+      "@types/jsonwebtoken": "^9.0.10",
+      "@types/lodash": "^4.17.24",
+      "@types/morgan": "^1.9.10",
+      "@types/multer": "^2.1.0",
+      "@types/nodemailer": "^8.0.0"
+    },
+    "backend-dev": {
+      "cross-env": "^10.1.0",
+      "nodemon": "^3.1.14",
+      "sequelize-cli": "^6.6.5",
+      "ts-node": "^10.9.2"
+    }
+  }
+}

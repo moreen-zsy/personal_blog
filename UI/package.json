@@ -1,0 +1,29 @@
+{
+  "name": "@blog/ui",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "node node_modules/vue-tsc/bin/vue-tsc.js -b && node node_modules/vite/bin/vite.js build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@tailwindcss/vite": "catalog:styling",
+    "animejs": "catalog:animation",
+    "lucide-vue-next": "catalog:ui",
+    "powerglitch": "catalog:animation",
+    "tailwindcss": "catalog:styling",
+    "three": "catalog:graphics",
+    "vue": "catalog:core"
+  },
+  "devDependencies": {
+    "@types/node": "catalog:types",
+    "@types/three": "catalog:graphics",
+    "@vitejs/plugin-vue": "catalog:build",
+    "@vue/tsconfig": "catalog:build",
+    "typescript": "catalog:core",
+    "vite": "catalog:core",
+    "vue-tsc": "catalog:build"
+  }
+}

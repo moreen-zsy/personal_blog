@@ -1,0 +1,52 @@
+{
+  "name": "@blog/api",
+  "module": "index.ts",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "dev": "nodemon",
+    "start": "node dist/index.js",
+    "build": "tsc"
+  },
+  "dependencies": {
+    "bcryptjs": "catalog:backend",
+    "compression": "catalog:backend",
+    "cors": "catalog:backend",
+    "dayjs": "catalog:backend",
+    "dompurify": "catalog:backend",
+    "dotenv": "catalog:backend",
+    "express": "catalog:backend",
+    "express-rate-limit": "catalog:backend",
+    "express-slow-down": "catalog:backend",
+    "express-validator": "catalog:backend",
+    "helmet": "catalog:backend",
+    "jsdom": "catalog:backend",
+    "jsonwebtoken": "catalog:backend",
+    "lodash": "catalog:backend",
+    "marked": "catalog:backend",
+    "morgan": "catalog:backend",
+    "multer": "catalog:backend",
+    "mysql2": "catalog:backend",
+    "nodemailer": "catalog:backend",
+    "sequelize": "catalog:backend",
+    "sharp": "catalog:backend",
+    "slugify": "catalog:backend"
+  },
+  "devDependencies": {
+    "@types/bcryptjs": "catalog:backend-types",
+    "@types/compression": "catalog:backend-types",
+    "@types/cors": "catalog:backend-types",
+    "@types/express": "catalog:backend-types",
+    "@types/jsonwebtoken": "catalog:backend-types",
+    "@types/lodash": "catalog:backend-types",
+    "@types/morgan": "catalog:backend-types",
+    "@types/multer": "catalog:backend-types",
+    "@types/node": "catalog:types",
+    "@types/nodemailer": "catalog:backend-types",
+    "cross-env": "catalog:backend-dev",
+    "nodemon": "catalog:backend-dev",
+    "sequelize-cli": "catalog:backend-dev",
+    "ts-node": "catalog:backend-dev",
+    "typescript": "catalog:core"
+  }
+}
