@@ -4,11 +4,12 @@
   "type": "module",
   "private": true,
   "scripts": {
-    "dev": "nodemon",
+    "dev": "bun run ./src/index.ts",
     "start": "node dist/index.js",
     "build": "tsc"
   },
   "dependencies": {
+    "@dotenvx/dotenvx": "^1.69.1",
     "bcryptjs": "catalog:backend",
     "compression": "catalog:backend",
     "cors": "catalog:backend",
@@ -33,6 +34,7 @@
     "slugify": "catalog:backend"
   },
   "devDependencies": {
+    "@types/bun": "catalog:backend-types",
     "@types/bcryptjs": "catalog:backend-types",
     "@types/compression": "catalog:backend-types",
     "@types/cors": "catalog:backend-types",

@@ -12,7 +12,7 @@ export default defineConfig([
       prettier: eslintPluginPrettier,
     },
     rules: {
-      "prettier/prettier": "error",
+      "prettier/prettier": "off",
     },
   },
   {
@@ -21,6 +21,13 @@ export default defineConfig([
   },
   tseslint.configs.recommended,
   pluginVue.configs["flat/essential"],
+  {
+    rules: {
+      "no-unused-vars": "warn",
+      "@typescript-eslint/no-unused-vars": "warn",
+      "@typescript-eslint/no-require-imports": "off",
+    },
+  },
   {
     files: ["**/*.vue"],
     languageOptions: { parserOptions: { parser: tseslint.parser } },

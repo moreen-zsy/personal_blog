@@ -1,0 +1,134 @@
+import { Op, type WhereOptions } from "sequelize";
+import db from "../models/index.cjs";
+
+const { Article, User, Category, Tag, Comment } = db;
+
+export interface ArticleQuery {
+  status?: number;
+  categoryId?: number | bigint;
+  authorId?: number | bigint;
+  tagId?: number | bigint;
+  keyword?: string;
+  isTop?: number;
+  isRecommend?: number;
+}
+
+export const articleDao = {
+  findById: (id: number | bigint, includeContent = false) =>
+    Article.findByPk(id, {
+      attributes: includeContent
+        ? undefined
+        : { exclude: ["content", "htmlContent"] },
+      include: [
+        { model: User, as: "author", attributes: ["id", "username", "nickname", "avatar"] },
+        { model: Category, as: "category", attributes: ["id", "name", "slug"] },
+        { model: Tag, as: "tags", through: { attributes: [] } },
+      ],
+    }),
+
+  findBySlug: (slug: string) =>
+    Article.findOne({
+      where: { slug, status: 1 },
+      include: [
+        { model: User, as: "author", attributes: ["id", "username", "nickname", "avatar"] },
+        { model: Category, as: "category", attributes: ["id", "name", "slug"] },
+        { model: Tag, as: "tags", through: { attributes: [] } },
+      ],
+    }),
+
+  findAll: (query: ArticleQuery = {}, page = 1, pageSize = 10) => {
+    const where: WhereOptions = {};
+
+    if (query.status !== undefined) where.status = query.status;
+    if (query.categoryId) where.categoryId = query.categoryId;
+    if (query.authorId) where.authorId = query.authorId;
+    if (query.isTop !== undefined) where.isTop = query.isTop;
+    if (query.isRecommend !== undefined) where.isRecommend = query.isRecommend;
+    if (query.keyword) {
+      where[Op.or as any] = [
+        { title: { [Op.like]: `%${query.keyword}%` } },
+        { summary: { [Op.like]: `%${query.keyword}%` } },
+      ];
+    }
+
+    return Article.findAndCountAll({
+      where,
+      attributes: { exclude: ["content", "htmlContent"] },
+      include: [
+        { model: User, as: "author", attributes: ["id", "username", "nickname", "avatar"] },
+        { model: Category, as: "category", attributes: ["id", "name", "slug"] },
+        { model: Tag, as: "tags", through: { attributes: [] } },
+      ],
+      limit: pageSize,
+      offset: (page - 1) * pageSize,
+      order: [
+        ["isTop", "DESC"],
+        ["publishedAt", "DESC"],
+      ],
+    });
+  },
+
+  findPublished: (page = 1, pageSize = 10) =>
+    Article.findAndCountAll({
+      where: { status: 1 },
+      attributes: { exclude: ["content", "htmlContent"] },
+      include: [
+        { model: User, as: "author", attributes: ["id", "username", "nickname", "avatar"] },
+        { model: Category, as: "category", attributes: ["id", "name", "slug"] },
+        { model: Tag, as: "tags", through: { attributes: [] } },
+      ],
+      limit: pageSize,
+      offset: (page - 1) * pageSize,
+      order: [
+        ["isTop", "DESC"],
+        ["publishedAt", "DESC"],
+      ],
+    }),
+
+  findByTag: (tagId: number | bigint, page = 1, pageSize = 10) =>
+    Article.findAndCountAll({
+      where: { status: 1 },
+      attributes: { exclude: ["content", "htmlContent"] },
+      include: [
+        { model: User, as: "author", attributes: ["id", "username", "nickname", "avatar"] },
+        { model: Category, as: "category", attributes: ["id", "name", "slug"] },
+        {
+          model: Tag,
+          as: "tags",
+          where: { id: tagId },
+          through: { attributes: [] },
+        },
+      ],
+      limit: pageSize,
+      offset: (page - 1) * pageSize,
+      order: [["publishedAt", "DESC"]],
+    }),
+
+  findArchive: () =>
+    Article.findAll({
+      where: { status: 1 },
+      attributes: ["id", "title", "slug", "publishedAt"],
+      order: [["publishedAt", "DESC"]],
+    }),
+
+  create: (data: any) => Article.create(data),
+
+  update: (id: number | bigint, data: any) =>
+    Article.update(data, { where: { id } }),
+
+  incrementViewCount: (id: number | bigint) =>
+    Article.increment("viewCount", { where: { id } }),
+
+  incrementLikeCount: (id: number | bigint) =>
+    Article.increment("likeCount", { where: { id } }),
+
+  deleteById: (id: number | bigint) =>
+    Article.destroy({ where: { id } }),
+
+  countByStatus: () =>
+    Article.findAll({
+      attributes: ["status", [db.sequelize.fn("COUNT", "*"), "count"]],
+      group: ["status"],
+      raw: true,
+    }),
+};

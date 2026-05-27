@@ -7,7 +7,7 @@ services:
       - "3309:3306"
     environment:
       MYSQL_ROOT_PASSWORD: moreen521
-      MYSQL_DATABASE: article #启动时自动创建数据库
+      MYSQL_DATABASE: personal_blog #启动时自动创建数据库
       MYSQL_USER: moreen
       MYSQL_PASSWORD: moreen123456
     volumes:

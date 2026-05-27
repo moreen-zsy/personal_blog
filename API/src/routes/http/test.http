@@ -1,0 +1,283 @@
+### 健康检查
+GET http://localhost:4599/api/health
+
+###
+
+### 认证模块
+
+### 注册
+POST http://localhost:4599/api/auth/register
+Content-Type: application/json
+
+{
+  "username": "testuser",
+  "password": "123456",
+  "nickname": "测试用户",
+  "email": "test@example.com"
+}
+
+###
+
+### 登录
+POST http://localhost:4599/api/auth/login
+Content-Type: application/json
+
+{
+  "username": "testuser",
+  "password": "123456"
+}
+
+###
+
+### 获取当前用户（需要替换token）
+GET http://localhost:4599/api/auth/me
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
+
+###
+
+### 修改密码（需要替换token）
+PUT http://localhost:4599/api/auth/change-password
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
+Content-Type: application/json
+
+{
+  "oldPassword": "123456",
+  "newPassword": "newpassword"
+}
+
+###
+
+### 文章模块
+
+### 获取已发布文章列表（公开）
+GET http://localhost:4599/api/articles/published?page=1&pageSize=10
+
+###
+
+### 获取文章归档（公开）
+GET http://localhost:4599/api/articles/archive
+
+###
+
+### 获取文章详情 by slug（公开）
+GET http://localhost:4599/api/articles/slug/hello-world
+
+###
+
+### 创建文章（需要替换token）
+POST http://localhost:4599/api/articles
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
+Content-Type: application/json
+
+{
+  "title": "测试文章",
+  "content": "这是文章内容",
+  "summary": "文章摘要",
+  "categoryId": 1,
+  "tagIds": [1, 2],
+  "status": 1
+}
+
+###
+
+### 更新文章（需要替换token）
+PUT http://localhost:4599/api/articles/1
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
+Content-Type: application/json
+
+{
+  "title": "更新后的标题",
+  "content": "更新后的内容"
+}
+
+###
+
+### 删除文章（需要替换token）
+DELETE http://localhost:4599/api/articles/1
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
+
+###
+
+### 点赞文章（公开）
+POST http://localhost:4599/api/articles/1/like
+
+###
+
+### 分类模块
+
+### 获取分类树（公开）
+GET http://localhost:4599/api/categories/tree
+
+###
+
+### 获取分类及文章数（公开）
+GET http://localhost:4599/api/categories/with-count
+
+###
+
+### 创建分类（需要替换token）
+POST http://localhost:4599/api/categories
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
+Content-Type: application/json
+
+{
+  "name": "技术",
+  "description": "技术相关文章"
+}
+
+###
+
+### 标签模块
+
+### 获取标签云（公开）
+GET http://localhost:4599/api/tags/cloud
+
+###
+
+### 创建标签（需要替换token）
+POST http://localhost:4599/api/tags
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
+Content-Type: application/json
+
+{
+  "name": "JavaScript",
+  "color": "#f7df1e"
+}
+
+###
+
+### 评论模块
+
+### 获取文章评论（公开）
+GET http://localhost:4599/api/comments/article/1?page=1&pageSize=20
+
+###
+
+### 发表评论（公开）
+POST http://localhost:4599/api/comments
+Content-Type: application/json
+
+{
+  "articleId": 1,
+  "content": "这是一条评论",
+  "nickname": "游客",
+  "email": "guest@example.com"
+}
+
+###
+
+### 回复评论（公开）
+POST http://localhost:4599/api/comments/1/reply
+Content-Type: application/json
+
+{
+  "articleId": 1,
+  "content": "这是一条回复"
+}
+
+###
+
+### 获取待审核评论（管理员，需要替换token）
+GET http://localhost:4599/api/comments/pending
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
+
+###
+
+### 审核通过评论（管理员，需要替换token）
+PUT http://localhost:4599/api/comments/1/approve
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
+
+###
+
+### 友链模块
+
+### 获取已启用友链（公开）
+GET http://localhost:4599/api/links/enabled
+
+###
+
+### 创建友链（需要替换token）
+POST http://localhost:4599/api/links
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
+Content-Type: application/json
+
+{
+  "name": "示例网站",
+  "url": "https://example.com",
+  "description": "这是一个示例网站"
+}
+
+###
+
+### 配置模块
+
+### 获取站点信息（公开）
+GET http://localhost:4599/api/configs/site-info
+
+###
+
+### 获取所有配置（需要替换token）
+GET http://localhost:4599/api/configs
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
+
+###
+
+### 更新配置（需要替换token）
+PUT http://localhost:4599/api/configs/site_name
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
+Content-Type: application/json
+
+{
+  "configValue": "我的博客"
+}
+
+###
+
+### 用户模块
+
+### 获取用户列表（管理员，需要替换token）
+GET http://localhost:4599/api/users?page=1&pageSize=10
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
+
+###
+
+### 获取用户详情（需要替换token）
+GET http://localhost:4599/api/users/1
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
+
+###
+
+### 更新用户信息（需要替换token）
+PUT http://localhost:4599/api/users/1
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
+Content-Type: application/json
+
+{
+  "nickname": "新昵称",
+  "email": "new@example.com"
+}
+
+###
+
+### 修改用户状态（管理员，需要替换token）
+PUT http://localhost:4599/api/users/1/status
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
+Content-Type: application/json
+
+{
+  "status": 0
+}
+
+###
+
+### 上传模块
+
+### 获取上传文件列表（需要替换token）
+GET http://localhost:4599/api/uploads?page=1&pageSize=20
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
+
+###
+
+### 删除文件（需要替换token）
+DELETE http://localhost:4599/api/uploads/1
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
