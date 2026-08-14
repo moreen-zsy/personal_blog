@@ -42,5 +42,4 @@ class AuthController extends BaseController {
     }
   };
 }
-
 export const authController = new AuthController();

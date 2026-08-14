@@ -9,13 +9,12 @@
     "docker:down": "docker-compose -p myblog down",
     "docker:restart": "docker-compose -p myblog restart",
     "docker:reset": "docker-compose -p myblog down -v && docker-compose -p myblog up -d",
-    "dev": "cd API && cross-env NODE_ENV=development bun run dev",
-    "start": "cd API && cross-env NODE_ENV=production bun run start",
+    "start:dev": "cd API && cross-env NODE_ENV=development bun run dev",
+    "start:prod": "cd API && cross-env NODE_ENV=production bun run dev",
     "build": "cross-env NODE_ENV=development bun run env.js"
   },
   "dependencies": {
-    "@dotenvx/dotenvx": "^1.69.1",
-    "crypto": "^1.0.1"
+    "@dotenvx/dotenvx": "^1.69.1"
   },
   "devDependencies": {
     "cross-env": "catalog:backend-dev",

@@ -13,7 +13,12 @@ router.get("/pending", authenticate, requireAdmin, commentController.pending);
 router.post("/", commentController.create);
 router.post("/:id/reply", commentController.reply);
 router.put("/:id", authenticate, commentController.update);
-router.put("/:id/approve", authenticate, requireAdmin, commentController.approve);
+router.put(
+  "/:id/approve",
+  authenticate,
+  requireAdmin,
+  commentController.approve
+);
 router.put("/:id/reject", authenticate, requireAdmin, commentController.reject);
 router.delete("/:id", authenticate, commentController.remove);
 router.get("/stats", authenticate, requireAdmin, commentController.stats);

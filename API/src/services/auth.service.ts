@@ -1,7 +1,7 @@
 import bcrypt from "bcryptjs";
 import jwt from "jsonwebtoken";
 import { userDao } from "../dao/user.dao.js";
-import { AppError } from "../middlewares/error.js";
+import createHttpError from "http-errors";
 
 const JWT_SECRET = process.env.JWT_SECRET || "your-secret-key";
 const JWT_EXPIRES_IN = process.env.JWT_EXPIRES_IN || "7d";
@@ -27,16 +27,16 @@ export const authService = {
   login: async (dto: LoginDto, ip: string) => {
     const user = await userDao.findByUsername(dto.username);
     if (!user) {
-      throw new AppError(401, "AUTH_FAILED", "用户名或密码错误");
+      throw createHttpError(401, "用户名或密码错误", { code: "AUTH_FAILED" });
     }
 
     if (user.status === 0) {
-      throw new AppError(403, "USER_DISABLED", "账号已被禁用");
+      throw createHttpError(403, "账号已被禁用", { code: "USER_DISABLED" });
     }
 
     const isValid = await bcrypt.compare(dto.password, user.password);
     if (!isValid) {
-      throw new AppError(401, "AUTH_FAILED", "用户名或密码错误");
+      throw createHttpError(401, "用户名或密码错误", { code: "AUTH_FAILED" });
     }
 
     // 更新登录信息
@@ -64,13 +64,13 @@ export const authService = {
   register: async (dto: RegisterDto) => {
     const existUser = await userDao.findByUsername(dto.username);
     if (existUser) {
-      throw new AppError(409, "USERNAME_EXISTS", "用户名已存在");
+      throw createHttpError(409, "用户名已存在", { code: "USERNAME_EXISTS" });
     }
 
     if (dto.email) {
       const existEmail = await userDao.findByEmail(dto.email);
       if (existEmail) {
-        throw new AppError(409, "EMAIL_EXISTS", "邮箱已被使用");
+        throw createHttpError(409, "邮箱已被使用", { code: "EMAIL_EXISTS" });
       }
     }
 
@@ -104,7 +104,7 @@ export const authService = {
   getCurrentUser: async (userId: number | bigint) => {
     const user = await userDao.findById(userId);
     if (!user) {
-      throw new AppError(404, "USER_NOT_FOUND", "用户不存在");
+      throw createHttpError(404, "用户不存在", { code: "USER_NOT_FOUND" });
     }
     return user;
   },
@@ -112,12 +112,15 @@ export const authService = {
   changePassword: async (userId: number | bigint, dto: ChangePasswordDto) => {
     const user = await userDao.findById(userId);
     if (!user) {
-      throw new AppError(404, "USER_NOT_FOUND", "用户不存在");
+      throw createHttpError(404, "用户不存在", { code: "USER_NOT_FOUND" });
     }
 
-    const isValid = await bcrypt.compare(dto.oldPassword, user.getDataValue("password"));
+    const isValid = await bcrypt.compare(
+      dto.oldPassword,
+      user.getDataValue("password")
+    );
     if (!isValid) {
-      throw new AppError(400, "OLD_PASSWORD_ERROR", "原密码错误");
+      throw createHttpError(400, "原密码错误", { code: "OLD_PASSWORD_ERROR" });
     }
 
     const hashedPassword = await bcrypt.hash(dto.newPassword, 10);

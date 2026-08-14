@@ -1,7 +1,7 @@
 import fs from "fs";
 import path from "path";
 import { uploadDao } from "../dao/upload.dao.js";
-import { AppError } from "../middlewares/error.js";
+import createHttpError from "http-errors";
 
 export interface UploadFileDto {
   originalName: string;
@@ -23,7 +23,7 @@ export const uploadService = {
   getById: async (id: number | bigint) => {
     const upload = await uploadDao.findById(id);
     if (!upload) {
-      throw new AppError(404, "UPLOAD_NOT_FOUND", "文件不存在");
+      throw createHttpError(404, "文件不存在", { code: "UPLOAD_NOT_FOUND" });
     }
     return upload;
   },
@@ -35,7 +35,7 @@ export const uploadService = {
   delete: async (id: number | bigint) => {
     const upload = await uploadDao.findById(id);
     if (!upload) {
-      throw new AppError(404, "UPLOAD_NOT_FOUND", "文件不存在");
+      throw createHttpError(404, "文件不存在", { code: "UPLOAD_NOT_FOUND" });
     }
 
     // 删除物理文件

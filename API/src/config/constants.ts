@@ -1,3 +1,7 @@
+/**
+ * 不加const ,推断为 { ADMIN: number; USER: number }
+ * 加了 as const, {  readonly ADMIN: 0, readonly USER: 1 }
+ */
 // 角色常量
 export const ROLE = {
   ADMIN: 0,

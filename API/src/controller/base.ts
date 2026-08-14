@@ -10,13 +10,15 @@ interface ApiResponse<T = unknown> {
     total: number;
   };
 }
-
+/**
+ *
+ */
 export class BaseController {
   protected ok<T>(res: Response, data: T, message = "success") {
     const response: ApiResponse<T> = { code: 0, message, data };
     res.json(response);
   }
-
+  //
   protected page<T>(
     res: Response,
     list: T[],

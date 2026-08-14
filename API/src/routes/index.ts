@@ -5,15 +5,47 @@ import categoryRoutes from "./category.js";
 import tagRoutes from "./tag.js";
 import commentRoutes from "./comment.js";
 import linkRoutes from "./link.js";
+import searchRoutes from "./search.js";
 import uploadRoutes from "./upload.js";
 import siteConfigRoutes from "./siteConfig.js";
 import userRoutes from "./user.js";
-
+import { isReady } from "../utils/isReady.js";
+import { getClient } from "../config/redis_config.js";
 const router = Router();
 
 // 健康检查
-router.get("/health", (_req, res) => {
-  res.json({ code: 0, message: "ok", data: { timestamp: new Date().toISOString() } });
+router.get("/health", async (_req, res) => {
+    const client = await getClient();
+    const health = await client.hGetAll("health");
+    /**
+     * @object health {
+     *  isMysql: boolean,
+     *  isRedis: boolean,
+     *  is...
+     * }
+     */
+    if (health) {
+        // Redis hGetAll 返回的是字符串，需将 "1"/"0" 转换为 boolean， 可以使用toBoolean(), 0是假值。
+        res.json({
+            code: 0,
+            message: "ok",
+            data: {
+                isMysql: health.isMysql === "1" ? true : false,
+                isRedis: health.isRedis === "1" ? true : false,
+            },
+        });
+        return;
+    }
+    // 查询项目设施状态
+    const { isRedis, isMysql } = await isReady();
+    res.json({
+        code: 0,
+        message: "ok",
+        data: {
+            isRedis: isRedis === 1 ? true : false,
+            isMysql: isMysql === 1 ? true : false,
+        },
+    });
 });
 
 // API 路由挂载
@@ -23,6 +55,7 @@ router.use("/categories", categoryRoutes);
 router.use("/tags", tagRoutes);
 router.use("/comments", commentRoutes);
 router.use("/links", linkRoutes);
+router.use("/search", searchRoutes);
 router.use("/uploads", uploadRoutes);
 router.use("/configs", siteConfigRoutes);
 router.use("/users", userRoutes);

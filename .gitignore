@@ -26,3 +26,6 @@ dist-ssr
 # 密钥
 
 *.keys*
+
+
+docs/

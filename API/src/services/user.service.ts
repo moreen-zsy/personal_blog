@@ -1,6 +1,6 @@
 import bcrypt from "bcryptjs";
+import createHttpError from "http-errors";
 import { userDao } from "../dao/user.dao.js";
-import { AppError } from "../middlewares/error.js";
 
 export interface UpdateUserDto {
   nickname?: string;
@@ -25,7 +25,7 @@ export const userService = {
   getById: async (id: number | bigint) => {
     const user = await userDao.findById(id);
     if (!user) {
-      throw new AppError(404, "USER_NOT_FOUND", "用户不存在");
+      throw createHttpError(404, "用户不存在", { code: "USER_NOT_FOUND" });
     }
     return user;
   },
@@ -33,13 +33,13 @@ export const userService = {
   create: async (dto: CreateUserDto) => {
     const existUser = await userDao.findByUsername(dto.username);
     if (existUser) {
-      throw new AppError(409, "USERNAME_EXISTS", "用户名已存在");
+      throw createHttpError(409, "用户名已存在", { code: "USERNAME_EXISTS" });
     }
 
     if (dto.email) {
       const existEmail = await userDao.findByEmail(dto.email);
       if (existEmail) {
-        throw new AppError(409, "EMAIL_EXISTS", "邮箱已被使用");
+        throw createHttpError(409, "邮箱已被使用", { code: "EMAIL_EXISTS" });
       }
     }
 
@@ -54,13 +54,13 @@ export const userService = {
   update: async (id: number | bigint, dto: UpdateUserDto) => {
     const user = await userDao.findById(id);
     if (!user) {
-      throw new AppError(404, "USER_NOT_FOUND", "用户不存在");
+      throw createHttpError(404, "用户不存在", { code: "USER_NOT_FOUND" });
     }
 
     if (dto.email && dto.email !== user.email) {
       const existEmail = await userDao.findByEmail(dto.email);
       if (existEmail) {
-        throw new AppError(409, "EMAIL_EXISTS", "邮箱已被使用");
+        throw createHttpError(409, "邮箱已被使用", { code: "EMAIL_EXISTS" });
       }
     }
 
@@ -71,7 +71,7 @@ export const userService = {
   updateStatus: async (id: number | bigint, status: number) => {
     const user = await userDao.findById(id);
     if (!user) {
-      throw new AppError(404, "USER_NOT_FOUND", "用户不存在");
+      throw createHttpError(404, "用户不存在", { code: "USER_NOT_FOUND" });
     }
     await userDao.update(id, { status });
   },
@@ -79,7 +79,7 @@ export const userService = {
   updateRole: async (id: number | bigint, role: number) => {
     const user = await userDao.findById(id);
     if (!user) {
-      throw new AppError(404, "USER_NOT_FOUND", "用户不存在");
+      throw createHttpError(404, "用户不存在", { code: "USER_NOT_FOUND" });
     }
     await userDao.update(id, { role });
   },
@@ -87,7 +87,7 @@ export const userService = {
   delete: async (id: number | bigint) => {
     const user = await userDao.findById(id);
     if (!user) {
-      throw new AppError(404, "USER_NOT_FOUND", "用户不存在");
+      throw createHttpError(404, "用户不存在", { code: "USER_NOT_FOUND" });
     }
     await userDao.deleteById(id);
   },

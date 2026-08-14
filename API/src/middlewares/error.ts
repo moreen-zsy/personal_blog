@@ -1,15 +1,6 @@
 import { Request, Response, NextFunction } from "express";
-
-export class AppError extends Error {
-  constructor(
-    public statusCode: number,
-    public code: string,
-    message: string
-  ) {
-    super(message);
-    this.name = "AppError";
-  }
-}
+import createHttpError from "http-errors";
+import logger from "../utils/logger.js";
 
 export const errorHandler = (
   err: Error,
@@ -17,15 +8,15 @@ export const errorHandler = (
   res: Response,
   _next: NextFunction
 ) => {
-  if (err instanceof AppError) {
-    return res.status(err.statusCode).json({
-      code: err.statusCode,
+  if (createHttpError.isHttpError(err)) {
+    return res.status(err.status).json({
+      code: err.status,
       message: err.message,
-      errorCode: err.code,
+      errorCode: (err as any).code,
     });
   }
 
-  console.error("Unhandled error:", err);
+  logger.error("Unhandled error:", err);
   res.status(500).json({
     code: 500,
     message: "服务器内部错误",

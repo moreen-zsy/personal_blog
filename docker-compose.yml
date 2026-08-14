@@ -1,27 +1,76 @@
 services:
-  mysql:
-    image: mysql:8.0
-    container_name: my_blog
-    restart: always
-    ports:
-      - "3309:3306"
-    environment:
-      MYSQL_ROOT_PASSWORD: moreen521
-      MYSQL_DATABASE: personal_blog #启动时自动创建数据库
-      MYSQL_USER: moreen
-      MYSQL_PASSWORD: moreen123456
-    volumes:
-      - mysql_data:/var/lib/mysql ##命名mysql的数据卷
-      - ./scripts/sql/init.sql:/docker-entrypoint-initdb.d/init.sql # 挂载初始化sql脚本
-    command:
-      - --default-authentication-plugin=mysql_native_password
-      - --character-set-server=utf8mb4
-      - --collation-server=utf8mb4_unicode_ci
-    healthcheck:
-      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
-      interval: 10s
-      timeout: 5s
-      retries: 3
+    mysql:
+        image: mysql:8.0
+        container_name: my_blog
+        restart: always
+        ports:
+            - "3309:3306"
+        environment:
+            MYSQL_ROOT_PASSWORD: moreen521
+            MYSQL_DATABASE: personal_blog #启动时自动创建数据库
+            MYSQL_USER: moreen
+            MYSQL_PASSWORD: moreen123456
+        volumes:
+            - mysql_data:/var/lib/mysql ##命名mysql的数据卷
+            - ./scripts/sql/init.sql:/docker-entrypoint-initdb.d/init.sql # 挂载初始化sql脚本
+        command:
+            - --default-authentication-plugin=mysql_native_password
+            - --character-set-server=utf8mb4
+            - --collation-server=utf8mb4_unicode_ci
+        healthcheck:
+            test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+            interval: 10s
+            timeout: 5s
+            retries: 3
+
+    redis:
+        image: redis:7
+        container_name: my_blog_redis
+        restart: always
+        ports:
+            - "6380:6379"
+        environment:
+            REDIS_PASSWORD: moreen123456
+        volumes:
+            - redis_data:/data
+        command:
+            - sh
+            - -c
+            - exec redis-server --appendonly yes --requirepass "$$REDIS_PASSWORD"
+        healthcheck:
+            test:
+                [
+                    "CMD-SHELL",
+                    'redis-cli -a "$$REDIS_PASSWORD" ping | grep PONG',
+                ]
+            interval: 10s
+            timeout: 5s
+            retries: 3
+
+    meilisearch:
+        image: getmeili/meilisearch:v1.11
+        container_name: my_blog_meili
+        restart: always
+        ports:
+            - "7700:7700"
+        environment:
+            # 生产环境务必修改这个 master key
+            MEILI_MASTER_KEY: moreenMeili123456
+            MEILI_ENV: development
+            MEILI_NO_ANALYTICS: "true"
+        volumes:
+            - meili_data:/meili_data
+        healthcheck:
+            test:
+                [
+                    "CMD-SHELL",
+                    "curl -fsS http://localhost:7700/health || exit 1",
+                ]
+            interval: 10s
+            timeout: 5s
+            retries: 5
 
 volumes:
-  mysql_data:
+    mysql_data:
+    redis_data:
+    meili_data:
