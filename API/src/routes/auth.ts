@@ -5,6 +5,7 @@ import { validate } from "../middlewares/validate.js";
 import {
     loginSchema,
     registerSchema,
+    sendCodeSchema,
     changePasswordSchema,
 } from "../router-schema/auth.schema.js";
 
@@ -22,11 +23,26 @@ router.post("/login", validate({ body: loginSchema }), (req, res, next) => {
 });
 
 router.post(
+    "/send-code",
+    validate({ body: sendCodeSchema }),
+    (req, res, next) => {
+        // #swagger.tags = ['认证']
+        // #swagger.description = '发送邮箱验证码（注册/找回密码/登录）'
+        // #swagger.parameters['body'] = {
+        //   in: 'body',
+        //   description: '发送验证码',
+        //   schema: { type: 'object', properties: { email: { type: 'string' }, type: { type: 'string' } } }
+        // }
+        authController.sendCode(req, res, next);
+    }
+);
+
+router.post(
     "/register",
     validate({ body: registerSchema }),
     (req, res, next) => {
         // #swagger.tags = ['认证']
-        // #swagger.description = '用户注册'
+        // #swagger.description = '用户注册（需邮箱验证码）'
         // #swagger.parameters['body'] = {
         //   in: 'body',
         //   description: '注册信息',

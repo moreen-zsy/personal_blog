@@ -24,6 +24,15 @@ class AuthController extends BaseController {
     }
   };
 
+  sendCode = async (req: Request, res: Response, next: NextFunction) => {
+    try {
+      await authService.sendCode(req.body);
+      this.ok(res, null, "验证码已发送");
+    } catch (err) {
+      next(err);
+    }
+  };
+
   me = async (req: Request, res: Response, next: NextFunction) => {
     try {
       const user = await authService.getCurrentUser(req.user!.id);

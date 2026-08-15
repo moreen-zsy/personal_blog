@@ -15,7 +15,7 @@ export const loginSchema = z.object({
     .max(72, "密码过长"),
 });
 
-/** 注册：body */
+/** 注册：body（必须提供邮箱与验证码） */
 export const registerSchema = z.object({
   username: z
     .string()
@@ -27,7 +27,17 @@ export const registerSchema = z.object({
     .min(6, "密码至少 6 位")
     .max(72, "密码过长"),
   nickname: z.string().max(50, "昵称过长").optional(),
-  email: z.string().email("邮箱格式不正确").optional().or(z.literal("")),
+  email: z.string().email("邮箱格式不正确").min(1, "邮箱不能为空"),
+  code: z.string().length(6, "验证码为 6 位数字").regex(/^\d{6}$/, "验证码格式不正确"),
+});
+
+/** 发送验证码：body */
+export const sendCodeSchema = z.object({
+  email: z.string().email("邮箱格式不正确").min(1, "邮箱不能为空"),
+  type: z
+    .enum(["register", "reset_password", "login"])
+    .optional()
+    .default("register"),
 });
 
 /** 修改密码：body */
