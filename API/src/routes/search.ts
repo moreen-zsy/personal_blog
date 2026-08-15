@@ -1,10 +1,12 @@
 import { Router } from "express";
 import { searchController } from "../controller/search.controller.js";
+import { validate } from "../middlewares/validate.js";
+import { searchQuerySchema } from "../router-schema/search.schema.js";
 
 const router = Router();
 
 // 综合文章全文搜索（公开）
-router.get("/", (req, res, next) => {
+router.get("/", validate({ query: searchQuerySchema }), (req, res, next) => {
     // #swagger.tags = ['搜索']
     // #swagger.description = '全文搜索文章（基于 Meilisearch），支持高亮与分页、按分类/推荐过滤、按字段排序'
     // #swagger.parameters['q'] = { in: 'query', description: '搜索关键词', required: true, type: 'string' }
