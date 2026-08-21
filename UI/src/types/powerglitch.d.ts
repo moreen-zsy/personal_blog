@@ -1,6 +1,6 @@
-declare module 'powerglitch' {
+declare module "powerglitch" {
   interface GlitchOptions {
-    playMode?: 'always' | 'hover' | 'click' | 'manual';
+    playMode?: "always" | "hover" | "click" | "manual";
     createContainers?: boolean;
     hideOverflow?: boolean;
     timing?: {
@@ -10,7 +10,13 @@ declare module 'powerglitch' {
     };
     glitchTimeSpan?: { start?: number; end?: number };
     shake?: { velocity?: number; amplitudeX?: number; amplitudeY?: number };
-    slice?: { count?: number; velocity?: number; minHeight?: number; maxHeight?: number; hueRotate?: boolean };
+    slice?: {
+      count?: number;
+      velocity?: number;
+      minHeight?: number;
+      maxHeight?: number;
+      hueRotate?: boolean;
+    };
   }
   interface GlitchResult {
     containers: HTMLElement[];

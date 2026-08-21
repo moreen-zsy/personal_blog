@@ -92,7 +92,10 @@ export const articleDao = {
             ],
         });
     },
-
+    /**
+     * 获取已发布文章信息（不包括内容）
+     *
+     */
     findPublished: (page = 1, pageSize = 10) =>
         Article.findAndCountAll({
             where: { status: 1 },

@@ -10,12 +10,16 @@
   },
   "dependencies": {
     "@tailwindcss/vite": "catalog:styling",
+    "@tanstack/vue-query": "^5.101.4",
     "animejs": "catalog:animation",
+    "axios": "^1.18.1",
     "lucide-vue-next": "catalog:ui",
+    "pinia": "^4.0.2",
     "powerglitch": "catalog:animation",
     "tailwindcss": "catalog:styling",
     "three": "catalog:graphics",
-    "vue": "catalog:core"
+    "vue": "catalog:core",
+    "vue-router": "^5.2.0"
   },
   "devDependencies": {
     "@types/node": "catalog:types",

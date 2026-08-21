@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@400;500;700&display=swap');
+@import url("https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@400;500;700&display=swap");
 
 @import "tailwindcss";
 
@@ -8,32 +8,48 @@
   }
   body {
     @apply bg-[#050505] text-white;
-    font-family: 'Inter', sans-serif;
+    font-family: "Inter", sans-serif;
     overflow-x: hidden;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
-  code, .font-mono {
-    font-family: 'JetBrains Mono', monospace;
+  code,
+  .font-mono {
+    font-family: "JetBrains Mono", monospace;
   }
 }
 
 @layer components {
   .neon-glow-pink {
-    text-shadow: 0 0 5px #ff0055, 0 0 10px #ff0055, 0 0 20px #ff0055, 0 0 40px #ff0055;
+    text-shadow:
+      0 0 5px #ff0055,
+      0 0 10px #ff0055,
+      0 0 20px #ff0055,
+      0 0 40px #ff0055;
   }
   .neon-glow-cyan {
-    text-shadow: 0 0 5px #00f0ff, 0 0 10px #00f0ff, 0 0 20px #00f0ff, 0 0 40px #00f0ff;
+    text-shadow:
+      0 0 5px #00f0ff,
+      0 0 10px #00f0ff,
+      0 0 20px #00f0ff,
+      0 0 40px #00f0ff;
   }
   .neon-glow-amber {
-    text-shadow: 0 0 5px #ffaa00, 0 0 10px #ffaa00, 0 0 20px #ffaa00;
+    text-shadow:
+      0 0 5px #ffaa00,
+      0 0 10px #ffaa00,
+      0 0 20px #ffaa00;
   }
   .neon-border-pink {
-    box-shadow: 0 0 5px #ff0055, 0 0 10px #ff0055 inset;
+    box-shadow:
+      0 0 5px #ff0055,
+      0 0 10px #ff0055 inset;
     border-color: #ff0055;
   }
   .neon-border-cyan {
-    box-shadow: 0 0 5px #00f0ff, 0 0 10px #00f0ff inset;
+    box-shadow:
+      0 0 5px #00f0ff,
+      0 0 10px #00f0ff inset;
     border-color: #00f0ff;
   }
   .glass-panel {
@@ -42,7 +58,8 @@
     -webkit-backdrop-filter: blur(12px);
   }
   .cyber-grid {
-    background-image: linear-gradient(rgba(255, 0, 85, 0.15) 1px, transparent 1px),
+    background-image:
+      linear-gradient(rgba(255, 0, 85, 0.15) 1px, transparent 1px),
       linear-gradient(90deg, rgba(255, 0, 85, 0.15) 1px, transparent 1px);
     background-size: 50px 50px;
   }
@@ -50,7 +67,7 @@
 
 @layer utilities {
   .font-cyber {
-    font-family: 'JetBrains Mono', monospace;
+    font-family: "JetBrains Mono", monospace;
     letter-spacing: 0.15em;
     text-transform: uppercase;
   }
@@ -72,19 +89,15 @@
   color: #fff;
 }
 
-/* Binary ticker animation */
-@keyframes binaryScroll {
-  0% { transform: translateX(0); }
-  100% { transform: translateX(-50%); }
-}
-.animate-binary {
-  animation: binaryScroll 20s linear infinite;
-}
-
 /* Neon pulse */
 @keyframes neonPulse {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0.6; }
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.6;
+  }
 }
 .neon-pulse {
   animation: neonPulse 2s ease-in-out infinite;
@@ -124,14 +137,21 @@
 
 /* Reduced motion */
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
+  *,
+  *::before,
+  *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
-  .animate-binary, .neon-pulse { animation: none !important; }
+  .animate-binary,
+  .neon-pulse {
+    animation: none !important;
+  }
 }
 
 @media (max-width: 768px) {
-  .scanline-overlay { display: none; }
+  .scanline-overlay {
+    display: none;
+  }
 }
