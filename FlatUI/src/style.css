@@ -1,0 +1,349 @@
+@import url("https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap");
+
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn-vue/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-sans: "IBM Plex Sans", system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Consolas, monospace;
+  --font-heading: var(--font-sans);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-foreground: var(--foreground);
+  --color-background: var(--background);
+  /* 扁平设计扩展 token：细分隔线 / 文字级强调橙 */
+  --color-line: var(--line);
+  --color-brand: var(--brand);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+/* ---------- 扁平设计 token：黑白灰 + 暖橙强调色 ---------- */
+:root {
+  --background: #fafafa;
+  --foreground: #09090b; /*对比度背景*/
+  --card: #ffffff;
+  --card-foreground: #09090b;
+  --popover: #ffffff;
+  --popover-foreground: #09090b;
+  /* 暖橙填充色（与近黑文字搭配，对比度 5:1+） */
+  --primary: #ea580c; /* */
+  --primary-foreground: #1a0a00;
+  --secondary: #f1f1f3;
+  --secondary-foreground: #18181b;
+  --muted: #f1f1f3;
+  --muted-foreground: #52525b;
+  --accent: #f1f1f3;
+  --accent-foreground: #18181b;
+  --destructive: oklch(0.577 0.245 27.325);
+  /* 硬边框：扁平风用近黑边表达层级 */
+  --border: #18181b;
+  --input: #d4d4d8;
+  --ring: #ea580c;
+  --radius: 0rem;
+  /* 1px 细分隔线 */
+  --line: #d4d4d8;
+  /* 文字级强调橙（在浅色背景上 5:1+） */
+  --brand: #c2410c;
+  /* 封面色块：4-6 色纯色调色板 */
+  --block-1: #ea580c;
+  --block-2: #b45309;
+  --block-3: #15803d;
+  --block-4: #b91c1c;
+  --block-5: #7c3aed;
+  --chart-1: #ea580c;
+  --chart-2: #b45309;
+  --chart-3: #15803d;
+  --chart-4: #b91c1c;
+  --chart-5: #7c3aed;
+  --sidebar: oklch(0.985 0 0);
+  --sidebar-foreground: oklch(0.145 0 0);
+  --sidebar-primary: oklch(0.205 0 0);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.97 0 0);
+  --sidebar-accent-foreground: oklch(0.205 0 0);
+  --sidebar-border: oklch(0.922 0 0);
+  --sidebar-ring: oklch(0.708 0 0);
+}
+
+.dark {
+  --background: #09090b;
+  --foreground: #fafafa;
+  --card: #131316;
+  --card-foreground: #fafafa;
+  --popover: #131316;
+  --popover-foreground: #fafafa;
+  --primary: #f97316;
+  --primary-foreground: #1a0a00;
+  --secondary: #1f1f23;
+  --secondary-foreground: #fafafa;
+  --muted: #1f1f23;
+  --muted-foreground: #a1a1aa;
+  --accent: #1f1f23;
+  --accent-foreground: #fafafa;
+  --destructive: oklch(0.704 0.191 22.216);
+  --border: #fafafa;
+  --input: #3f3f46;
+  --ring: #f97316;
+  --line: #3f3f46;
+  --brand: #fb923c;
+  --chart-1: #f97316;
+  --chart-2: #fbbf24;
+  --chart-3: #34d399;
+  --chart-4: #f87171;
+  --chart-5: #a78bfa;
+  --sidebar: oklch(0.205 0 0);
+  --sidebar-foreground: oklch(0.985 0 0);
+  --sidebar-primary: oklch(0.488 0.243 264.376);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.269 0 0);
+  --sidebar-accent-foreground: oklch(0.985 0 0);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: oklch(0.556 0 0);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+    @apply font-sans;
+  }
+}
+
+/* ---------- 以下为扁平设计覆盖（不入 @layer，优先级高于 utilities） ---------- */
+
+::selection {
+  background: var(--primary);
+  color: var(--primary-foreground);
+}
+
+/* shadcn Button 扁平化：直角、硬边框、等宽大写、hover 整体反色 */
+/* 也就是按钮不需要设置, 内部样式关注外部布局即可*/
+[data-slot="button"] {
+  border-radius: 0;
+  border-width: 2px;
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-weight: 700;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+[data-slot="button"][data-variant="default"],
+[data-slot="button"][data-variant="outline"],
+[data-slot="button"][data-variant="secondary"],
+[data-slot="button"][data-variant="ghost"] {
+  border-color: var(--border);
+}
+[data-slot="button"][data-variant="default"]:hover,
+[data-slot="button"][data-variant="outline"]:hover,
+[data-slot="button"][data-variant="secondary"]:hover,
+[data-slot="button"][data-variant="ghost"]:hover {
+  background-color: var(--foreground);
+  color: var(--background);
+  border-color: var(--border);
+}
+
+/* shadcn Dialog 扁平化：直角硬边框、纯色遮罩、去投影 */
+[data-slot="dialog-content"] {
+  border-radius: 0;
+  border-width: 2px;
+  border-color: var(--border);
+  background-color: var(--background);
+  color: var(--foreground);
+  box-shadow: none;
+  padding: 1.75rem;
+  max-width: 26rem;
+  animation-duration: 160ms;
+}
+[data-slot="dialog-overlay"] {
+  background-color: rgb(9 9 11 / 55%);
+  backdrop-filter: none;
+}
+
+/* shadcn Input 扁平化：44px 触控高度、直角硬边框 */
+[data-slot="input"] {
+  height: 44px;
+  border-radius: 0;
+  border-width: 2px;
+  border-color: var(--border);
+  background-color: var(--background);
+  font-size: 15px;
+}
+[data-slot="input"]:focus-visible {
+  border-color: var(--ring);
+}
+[data-slot="input"][aria-invalid="true"] {
+  border-color: var(--destructive);
+}
+
+/* 表单标签 / 错误信息：等宽大写，贴合设计语言 */
+[data-slot="label"] {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+[data-slot="form-message"] {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+
+/* shadcn DropdownMenu 扁平化：直角硬边框、等宽小字、hover 反色 */
+[data-slot="dropdown-menu-content"] {
+  border-radius: 0;
+  border-width: 2px;
+  border-color: var(--border);
+  background-color: var(--background);
+  color: var(--foreground);
+  box-shadow: none;
+  padding: 4px;
+}
+[data-slot="dropdown-menu-item"] {
+  border-radius: 0;
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 9px 10px;
+}
+[data-slot="dropdown-menu-item"][data-highlighted] {
+  background-color: var(--foreground);
+  color: var(--background);
+}
+[data-slot="dropdown-menu-label"] {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 9px 10px;
+}
+[data-slot="dropdown-menu-separator"] {
+  background-color: var(--line);
+  height: 2px;
+}
+
+/* shadcn Textarea 扁平化：直角硬边框 */
+[data-slot="textarea"] {
+  border-radius: 0;
+  border-width: 2px;
+  border-color: var(--border);
+  background-color: var(--background);
+  font-size: 15px;
+  min-height: 96px;
+}
+[data-slot="textarea"]:focus-visible {
+  border-color: var(--ring);
+}
+[data-slot="textarea"][aria-invalid="true"] {
+  border-color: var(--destructive);
+}
+
+/* 书架封面色块 */
+.cover-1 {
+  background: var(--block-1);
+  color: #1a0a00;
+}
+.cover-2 {
+  background: var(--block-2);
+  color: #ffffff;
+}
+.cover-3 {
+  background: var(--block-3);
+  color: #ffffff;
+}
+.cover-4 {
+  background: var(--block-4);
+  color: #ffffff;
+}
+.cover-5 {
+  background: var(--block-5);
+  color: #ffffff;
+}
+.cover-6 {
+  background: var(--foreground);
+  color: var(--background);
+}
+
+/* 扁平 chip：状态标签 */
+.chip {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 3px 8px;
+  border: 2px solid var(--border);
+  display: inline-block;
+  line-height: 1.4;
+}
+.status-reading {
+  background: var(--block-1);
+  color: #1a0a00;
+  border-color: var(--block-1);
+}
+.status-done {
+  background: var(--block-3);
+  color: #ffffff;
+  border-color: var(--block-3);
+}
+.status-want {
+  background: transparent;
+  color: inherit;
+}
+
+/* 尊重减少动效偏好 */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+  .book-card:hover {
+    transform: none;
+    box-shadow: none;
+    background-color: var(--muted);
+  }
+}
