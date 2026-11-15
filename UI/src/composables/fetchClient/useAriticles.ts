@@ -33,6 +33,7 @@ import {
     restoreArticle,
     forceDeleteArticle,
     likeArticle,
+    selectArticleDetail,
     type ArticleListQuery,
     type CreateArticlePayload,
     type PublishedArticleQuery,
@@ -103,6 +104,8 @@ export function useArticleBySlug(slug: MaybeRef<string>) {
  * 通过 ID 获取文章详情
  *
  * - `id` 为响应式参数时自动追踪变化并重新请求
+ * - 自动通过 `select` 转换为 `ArticleDetailSelected` 结构
+ *   包含 wordCount、readingTime 等派生字段
  *
  * @param id - 文章 ID
  */
@@ -111,6 +114,7 @@ export function useArticleById(id: MaybeRef<number | string>) {
         queryKey: computed(() => ["articles", "detail", id]),
         queryFn: () => fetchArticleById(unref(id)),
         enabled: computed(() => !!unref(id)),
+        select: selectArticleDetail,
     });
 }
 

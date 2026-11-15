@@ -73,6 +73,79 @@ export interface UpdateArticleVariables {
     data: UpdateArticlePayload;
 }
 
+/** 文章详情（后端原始结构） */
+export interface ArticleDetail {
+    id: number;
+    title: string;
+    slug: string;
+    summary: string | null;
+    content: string;
+    htmlContent: string | null;
+    coverImage: string | null;
+    categoryId: number | null;
+    authorId: number;
+    viewCount: number;
+    likeCount: number;
+    commentCount: number;
+    isTop: number;
+    isRecommend: number;
+    status: number;
+    publishedAt: string | null;
+    createdAt: string;
+    updatedAt: string;
+    author?: { id: number; username: string; avatar: string | null };
+    category?: { id: number; name: string };
+    tags?: { id: number; name: string }[];
+}
+
+/** select 转换后的文章详情 */
+export interface ArticleDetailSelected {
+    id: number;
+    title: string;
+    slug: string;
+    content: string;
+    htmlContent: string | null;
+    summary: string;
+    coverImage: string;
+    wordCount: number;
+    readingTime: number; // 预计阅读分钟数
+    publishedAt: string;
+    authorName: string;
+    categoryName: string;
+    tagNames: string[];
+}
+
+/**
+ * select 转换函数：将后端原始文章数据转换为前端友好的结构
+ *
+ * - 计算字数和预计阅读时间
+ * - 提取嵌套字段（author、category、tags）
+ * - 提供默认值，避免模板中大量可选链
+ */
+export function selectArticleDetail(raw: ArticleDetail): ArticleDetailSelected {
+    const text = raw.content || "";
+    // 中文按字符数，英文按空格分词，取近似值
+    const wordCount = text.length;
+    // 平均阅读速度约 400 字/分钟
+    const readingTime = Math.max(1, Math.ceil(wordCount / 400));
+
+    return {
+        id: raw.id,
+        title: raw.title,
+        slug: raw.slug,
+        content: raw.content,
+        htmlContent: raw.htmlContent,
+        summary: raw.summary ?? raw.content.slice(0, 200),
+        coverImage: raw.coverImage ?? "",
+        wordCount,
+        readingTime,
+        publishedAt: raw.publishedAt ?? raw.createdAt,
+        authorName: raw.author?.username ?? "未知作者",
+        categoryName: raw.category?.name ?? "未分类",
+        tagNames: raw.tags?.map((t) => t.name) ?? [],
+    };
+}
+
 // ======================== 查询接口 ========================
 
 /**

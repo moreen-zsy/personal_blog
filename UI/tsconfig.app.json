@@ -3,14 +3,17 @@
   "compilerOptions": {
     "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.app.tsbuildinfo",
     "paths": {
-      "@/*": ["./src/components/*"],
-      "#/*": ["./src/assets/*"]
+      "@/*": ["./src/*"],
+      "#/*": ["./public/*"]
     },
-    "types": [],
+    "types": [""],
     "noUnusedLocals": false,
     "noUnusedParameters": false,
-    "erasableSyntaxOnly": false,
-    "noFallthroughCasesInSwitch": true
+    "erasableSyntaxOnly": true, // 规定只写可擦除语法，enum class构造简写等不使用。
+    "noFallthroughCasesInSwitch": true,
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "noEmit": true
   },
   "include": ["src/**/*.ts", "src/**/*.tsx", "src/**/*.vue"]
 }

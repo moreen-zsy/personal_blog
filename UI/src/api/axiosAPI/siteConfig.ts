@@ -29,7 +29,7 @@ export interface SiteInfo {
 export interface PageSizeConfig {
     articlePageSize?: number;
     commentPageSize?: number;
-    [key: string]: number;
+    [key: string]: number | undefined;
 }
 
 /** 站点配置项 */

@@ -1,6 +1,10 @@
-@import url("https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@400;500;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap");
+/* ---break---*/
 
-@import "tailwindcss";
+@import "tailwindcss" layer(tw);
+@import "tw-animate-css";
+/* ---break---*/
+@custom-variant dark (&:is(.dark *));
 
 @layer base {
   html {
@@ -20,12 +24,27 @@
 }
 
 @layer components {
+  /* 霓虹文字阴影*/
   .neon-glow-pink {
     text-shadow:
       0 0 5px #ff0055,
       0 0 10px #ff0055,
       0 0 20px #ff0055,
       0 0 40px #ff0055;
+  }
+  /* 3D 立体文字阴影（10 层，向右下偏移，逐层加深） */
+  .neon-3d-pink {
+    text-shadow:
+      1px 1px 0 #ff0055,
+      2px 2px 0 #e6004b,
+      3px 3px 0 #cc0041,
+      4px 4px 0 #b30037,
+      5px 5px 0 #99002d,
+      6px 6px 0 #800023,
+      7px 7px 0 #660019,
+      8px 8px 0 #4d000f,
+      9px 9px 0 #330005,
+      10px 10px 0 #1a0000;
   }
   .neon-glow-cyan {
     text-shadow:

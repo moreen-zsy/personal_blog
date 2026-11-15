@@ -121,13 +121,13 @@ export function useUpdateConfig() {
 export function useUpsertConfig() {
     const queryClient = useQueryClient();
     return useMutation({
-        mutationFn: ({
-            key,
-            data,
-        }: {
-            key: string;
-            data: Upse key, data }: UpsertConfigVariables) =>
-           
+        mutationFn: ({ key, data }: UpsertConfigVariables) =>
+            upsertConfig(key, data),
+        onSuccess: () => {
+            queryClient.invalidateQueries({ queryKey: ["configs"] });
+        },
+    });
+}
 
 /**
  * 批量更新配置项

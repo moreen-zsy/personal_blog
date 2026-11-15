@@ -84,7 +84,7 @@ onMounted(() => {
         duration: 800,
         delay: (_el: unknown, i: number) => i * 100,
       },
-      "-=800",
+      "-=800"
     );
   }
 
@@ -99,16 +99,12 @@ onMounted(() => {
         delay: (_el: unknown, i: number) => i * 30,
         easing: "easeOutBack",
       },
-      "-=400",
+      "-=400"
     );
   }
 
   // Typewriter
-  const texts = [
-    "构建数字世界的秩序...",
-    "在赛博空间中编写命运...",
-    "全栈架构师 | 视觉黑客",
-  ];
+  const texts = ["构建数字世界的秩序...", "在赛博空间中编写命运...", "全栈架构师 | 视觉黑客"];
   let textIdx = 0,
     charIdx = 0,
     deleting = false,
@@ -163,7 +159,7 @@ function handleTagLeave(e: MouseEvent) {
 <template>
   <section
     id="philosophy"
-    class="relative min-h-screen w-full flex flex-col items-center justify-center bg-[#050505] py-20 overflow-hidden"
+    class="relative flex min-h-screen w-full flex-col items-center justify-center overflow-hidden bg-[#050505] py-20"
   >
     <!-- Circuit board texture -->
     <div
@@ -175,18 +171,18 @@ function handleTagLeave(e: MouseEvent) {
 
     <!-- Left pink indicator line -->
     <div
-      class="absolute left-4 top-1/2 -translate-y-1/2 w-[3px] h-40 bg-[#ff0055] hidden lg:block"
+      class="absolute top-1/2 left-4 hidden h-40 w-[3px] -translate-y-1/2 bg-[#ff0055] lg:block"
       style="box-shadow: 0 0 10px #ff0055"
     />
 
     <div
-      class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-3 gap-12 items-center w-full"
+      class="relative z-10 mx-auto grid w-full max-w-6xl grid-cols-1 items-center gap-12 px-4 sm:px-6 lg:grid-cols-3 lg:px-8"
     >
       <!-- Avatar -->
       <div class="flex justify-center lg:justify-start">
         <div
           ref="avatarRef"
-          class="relative w-48 h-48 sm:w-64 sm:h-64 rounded-full overflow-hidden"
+          class="relative h-48 w-48 overflow-hidden rounded-full sm:h-64 sm:w-64"
           style="
             box-shadow:
               0 0 20px #00f0ff,
@@ -198,11 +194,11 @@ function handleTagLeave(e: MouseEvent) {
           <img
             src="/avatar.jpg"
             alt="moreen"
-            class="w-full h-full object-cover"
+            class="h-full w-full object-cover"
             style="filter: contrast(1.2) brightness(0.8)"
           />
           <div
-            class="absolute inset-0 pointer-events-none"
+            class="pointer-events-none absolute inset-0"
             style="
               background: repeating-linear-gradient(
                 0deg,
@@ -217,10 +213,10 @@ function handleTagLeave(e: MouseEvent) {
       </div>
 
       <!-- Center content -->
-      <div class="lg:col-span-2 space-y-8">
+      <div class="space-y-8 lg:col-span-2">
         <h2
           ref="titleRef"
-          class="text-4xl sm:text-5xl font-bold tracking-tight"
+          class="text-4xl font-bold tracking-tight sm:text-5xl"
           style="
             color: #ff0055;
             text-shadow:
@@ -232,11 +228,9 @@ function handleTagLeave(e: MouseEvent) {
           溯源协议
         </h2>
 
-        <div class="font-mono text-sm text-[#00f0ff] h-6">
+        <div class="h-6 font-mono text-sm text-[#00f0ff]">
           <span>{{ typedText }}</span>
-          <span
-            class="inline-block w-[2px] h-4 bg-[#00f0ff] ml-1 animate-pulse"
-          />
+          <span class="ml-1 inline-block h-4 w-[2px] animate-pulse bg-[#00f0ff]" />
         </div>
 
         <div class="space-y-4">
@@ -244,11 +238,8 @@ function handleTagLeave(e: MouseEvent) {
             v-for="(text, i) in PHILOSOPHY_TEXTS"
             :key="i"
             ref="(el) => { if (el) textRefs[i] = el as HTMLParagraphElement }"
-            class="text-sm sm:text-base leading-relaxed text-white/80"
-            style="
-              border-left: 2px solid rgba(255, 0, 85, 0.3);
-              padding-left: 12px;
-            "
+            class="text-sm leading-relaxed text-white/80 sm:text-base"
+            style="border-left: 2px solid rgba(255, 0, 85, 0.3); padding-left: 12px"
           >
             {{ text }}
           </p>
@@ -257,11 +248,9 @@ function handleTagLeave(e: MouseEvent) {
     </div>
 
     <!-- Tech Stack Tag Cloud -->
-    <div
-      class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 mt-16 w-full"
-    >
+    <div class="relative z-10 mx-auto mt-16 w-full max-w-6xl px-4 sm:px-6 lg:px-8">
       <h3
-        class="text-lg font-bold font-mono tracking-[0.2em] uppercase text-[#ffaa00] mb-6"
+        class="mb-6 font-mono text-lg font-bold tracking-[0.2em] text-[#ffaa00] uppercase"
         style="text-shadow: 0 0 5px #ffaa00"
       >
         技术栈矩阵
@@ -272,7 +261,7 @@ function handleTagLeave(e: MouseEvent) {
           :key="tag"
           @mouseenter="handleTagHover"
           @mouseleave="handleTagLeave"
-          class="px-4 py-2 border rounded-sm font-mono text-xs text-[#00f0ff] cursor-pointer transition-all duration-300 hover:border-[#ff0055] hover:text-[#ff0055]"
+          class="cursor-pointer rounded-sm border px-4 py-2 font-mono text-xs text-[#00f0ff] transition-all duration-300 hover:border-[#ff0055] hover:text-[#ff0055]"
           style="
             border-color: rgba(0, 240, 255, 0.4);
             text-shadow: 0 0 5px rgba(0, 240, 255, 0.5);

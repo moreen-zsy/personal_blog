@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref, onMounted, onUnmounted } from "vue";
-import InstancedFibers from "./InstancedFibers.vue";
+import InstancedFibers from "@/views/landPage/InstancedFibers.vue";
 import { PowerGlitch } from "powerglitch";
 
 const titleRef = ref<HTMLHeadingElement | null>(null);
@@ -16,7 +16,11 @@ onMounted(() => {
       playMode: "always",
       createContainers: true,
       hideOverflow: false,
-      timing: { duration: 2000, iterations: Infinity, easing: "ease-in-out" },
+      timing: {
+        duration: 2000,
+        iterations: Infinity,
+        easing: "ease-in-out",
+      },
       glitchTimeSpan: { start: 0.6, end: 0.8 },
       shake: { velocity: 5, amplitudeX: 0.1, amplitudeY: 0.1 },
       slice: {
@@ -33,7 +37,11 @@ onMounted(() => {
   if (subtitleRef.value) {
     const r = PowerGlitch.glitch(subtitleRef.value, {
       playMode: "always",
-      timing: { duration: 3000, iterations: Infinity, easing: "ease-in-out" },
+      timing: {
+        duration: 3000,
+        iterations: Infinity,
+        easing: "ease-in-out",
+      },
       glitchTimeSpan: { start: 0.7, end: 0.9 },
       shake: { velocity: 3, amplitudeX: 0.05, amplitudeY: 0.05 },
       slice: {
@@ -64,28 +72,20 @@ onUnmounted(() => {
 </script>
 
 <template>
-  <section
-    id="home"
-    class="relative w-full h-screen overflow-hidden bg-[#050505]"
-  >
+  <section id="home" class="relative h-screen w-full overflow-hidden bg-[#050505]">
     <!-- Three.js Canvas -->
     <div class="absolute inset-0 z-0">
       <InstancedFibers />
     </div>
 
     <!-- Top edge neon line -->
-    <div
-      class="absolute top-0 left-0 right-0 h-[1px] bg-[#00f0ff] z-10 neon-pulse"
-    />
+    <div class="neon-pulse absolute top-0 right-0 left-0 z-10 h-[1px] bg-[#00f0ff]" />
 
     <!-- Glitch Title - bottom left -->
-    <div
-      class="absolute bottom-12 left-8 z-10"
-      style="mix-blend-mode: difference"
-    >
+    <div class="absolute bottom-12 left-8 z-10" style="mix-blend-mode: difference">
       <h1
         ref="titleRef"
-        class="text-[10vw] font-bold leading-none tracking-[-2px] uppercase font-cyber"
+        class="font-cyber text-[10vw] leading-none font-bold tracking-[-2px] uppercase"
         style="
           color: #ff0055;
           text-shadow:
@@ -99,7 +99,7 @@ onUnmounted(() => {
       </h1>
       <div
         ref="subtitleRef"
-        class="mt-2 text-sm font-mono tracking-[0.3em] text-[#00f0ff] uppercase"
+        class="mt-2 font-mono text-sm tracking-[0.3em] text-[#00f0ff] uppercase"
         style="text-shadow: 0 0 5px #00f0ff"
       >
         全栈开发工程师 / 赛博空间建筑师
@@ -107,27 +107,20 @@ onUnmounted(() => {
     </div>
 
     <!-- HUD Metrics - top right -->
-    <div
-      class="absolute top-6 right-8 z-10 flex flex-col gap-2 font-mono text-xs"
-    >
+    <div class="absolute top-6 right-8 z-10 flex flex-col gap-2 font-mono text-xs">
       <div class="flex items-center gap-3">
-        <span class="text-[#00f0ff] uppercase tracking-wider">在线节点</span>
-        <span class="text-white tabular-nums">{{
-          metrics.nodes.toLocaleString()
-        }}</span>
+        <span class="tracking-wider text-[#00f0ff] uppercase">在线节点</span>
+        <span class="text-white tabular-nums">{{ metrics.nodes.toLocaleString() }}</span>
       </div>
       <div class="flex items-center gap-3">
-        <span class="text-[#ff0055] uppercase tracking-wider">威胁等级</span>
+        <span class="tracking-wider text-[#ff0055] uppercase">威胁等级</span>
         <span class="text-[#ffaa00] tabular-nums">{{ metrics.threat }}%</span>
       </div>
       <div class="flex items-center gap-3">
-        <span class="text-[#ffaa00] uppercase tracking-wider">系统运行</span>
+        <span class="tracking-wider text-[#ffaa00] uppercase">系统运行</span>
         <span class="text-white tabular-nums">{{ metrics.uptime }}%</span>
       </div>
-      <div
-        class="h-[1px] w-full mt-1"
-        style="background: rgba(255, 0, 85, 0.15)"
-      />
+      <div class="mt-1 h-[1px] w-full" style="background: rgba(255, 0, 85, 0.15)" />
     </div>
   </section>
 </template>
