@@ -1,0 +1,13 @@
+{
+  "name": "@blog/shared",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "exports": {
+    "./schema": "./schema/index.ts",
+    "./schema/*": "./schema/*.ts"
+  },
+  "dependencies": {
+    "zod": "^4.6.7"
+  }
+}
