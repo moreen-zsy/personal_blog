@@ -9,7 +9,7 @@ import {
     createCommentSchema,
     replyCommentSchema,
     updateCommentSchema,
-} from "../router-schema/comment.schema.js";
+} from "@blog/shared/schema/comment";
 
 const router = Router();
 

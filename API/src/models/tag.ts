@@ -6,6 +6,7 @@ export default function (sequelize: Sequelize) {
     declare name: string;
     declare slug: string;
     declare color: string | null;
+    declare categoryId: bigint | null;
     declare articleCount: number;
     declare createdAt: Date;
     declare updatedAt: Date;
@@ -16,6 +17,10 @@ export default function (sequelize: Sequelize) {
         foreignKey: "tagId",
         otherKey: "articleId",
         as: "articles",
+      });
+      Tag.belongsTo(models.Category as ModelStatic<Model>, {
+        foreignKey: "categoryId",
+        as: "category",
       });
     }
   }
@@ -40,6 +45,11 @@ export default function (sequelize: Sequelize) {
       color: {
         type: DataTypes.STRING(20),
         allowNull: true,
+      },
+      categoryId: {
+        type: DataTypes.BIGINT.UNSIGNED,
+        allowNull: true,
+        field: "category_id",
       },
       articleCount: {
         type: DataTypes.INTEGER,

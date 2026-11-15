@@ -17,9 +17,16 @@ type KeyListGenerator = (request: Request) => string[];
  * 响应缓存中间件
  * @param ttl 缓存有效期（秒）
  * @param keyGenerator 自定义缓存键生成器函数
+ * @param options.skip 命中时跳过缓存（例如登录用户需要读取自己的点赞状态）
  */
-export function cacheResponse(ttl = 60, keyGenerator?: KeyGenerator) {
+export function cacheResponse(
+    ttl = 60,
+    keyGenerator?: KeyGenerator,
+    options: { skip?: (req: Request) => boolean } = {}
+) {
     return async (req: Request, res: Response, next: NextFunction) => {
+        if (options.skip?.(req)) return next();
+
         const client = await getClient();
 
         //生成缓存键
@@ -41,7 +48,13 @@ export function cacheResponse(ttl = 60, keyGenerator?: KeyGenerator) {
             res.json = (data) => {
                 if (res.statusCode >= 200 && res.statusCode < 300) {
                     client
-                        .setEx(cacheKey, ttl, JSON.stringify(data))
+                        .setEx(
+                            cacheKey,
+                            ttl,
+                            JSON.stringify(data, (_key, value) =>
+                                typeof value === "bigint" ? value.toString() : value
+                            )
+                        )
                         .catch((err) => console.error("缓存写入失败:", err));
                 }
                 return originalJson(data);

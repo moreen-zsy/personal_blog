@@ -13,6 +13,7 @@ export default function (sequelize: Sequelize) {
     declare authorId: bigint;
     declare viewCount: number;
     declare likeCount: number;
+    declare favoriteCount: number;
     declare commentCount: number;
     declare isTop: number;
     declare isRecommend: number;
@@ -98,6 +99,12 @@ export default function (sequelize: Sequelize) {
         allowNull: false,
         defaultValue: 0,
         field: "like_count",
+      },
+      favoriteCount: {
+        type: DataTypes.INTEGER.UNSIGNED,
+        allowNull: false,
+        defaultValue: 0,
+        field: "favorite_count",
       },
       commentCount: {
         type: DataTypes.INTEGER,

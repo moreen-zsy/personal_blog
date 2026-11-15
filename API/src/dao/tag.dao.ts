@@ -1,10 +1,11 @@
 import { Op, type WhereOptions } from "sequelize";
 import db from "../models/index.cjs";
 
-const { Tag, Article } = db;
+const { Tag, Article, Category } = db;
 
 export interface TagQuery {
   keyword?: string;
+  categoryId?: number | bigint;
 }
 
 export const tagDao = {
@@ -26,9 +27,19 @@ export const tagDao = {
         { slug: { [Op.like]: `%${query.keyword}%` } },
       ];
     }
+    if (query.categoryId !== undefined) {
+      where.categoryId = query.categoryId;
+    }
 
     return Tag.findAndCountAll({
       where,
+      include: [
+        {
+          model: Category,
+          as: "category",
+          attributes: ["id", "name", "slug"],
+        },
+      ],
       limit: pageSize,
       offset: (page - 1) * pageSize,
       order: [["articleCount", "DESC"], ["createdAt", "DESC"]],
@@ -37,7 +48,14 @@ export const tagDao = {
 
   findAllForCloud: () =>
     Tag.findAll({
-      attributes: ["id", "name", "slug", "color", "articleCount"],
+      attributes: ["id", "name", "slug", "color", "categoryId", "articleCount"],
+      include: [
+        {
+          model: Category,
+          as: "category",
+          attributes: ["id", "name", "slug"],
+        },
+      ],
       order: [["articleCount", "DESC"]],
     }),
 

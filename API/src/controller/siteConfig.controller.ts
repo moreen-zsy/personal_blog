@@ -14,7 +14,7 @@ class SiteConfigController extends BaseController {
 
   byKey = async (req: Request, res: Response, next: NextFunction) => {
     try {
-      const { key } = req.params;
+      const key = String(req.params.key);
       const value = await siteConfigService.getByKey(key);
       this.ok(res, value);
     } catch (err) {
@@ -42,7 +42,7 @@ class SiteConfigController extends BaseController {
 
   update = async (req: Request, res: Response, next: NextFunction) => {
     try {
-      const { key } = req.params;
+      const key = String(req.params.key);
       await siteConfigService.update(key, req.body);
       this.ok(res, null, "更新成功");
     } catch (err) {
@@ -52,7 +52,7 @@ class SiteConfigController extends BaseController {
 
   upsert = async (req: Request, res: Response, next: NextFunction) => {
     try {
-      const { key } = req.params;
+      const key = String(req.params.key);
       const { value, description } = req.body;
       const config = await siteConfigService.upsert(key, value, description);
       this.ok(res, config, "保存成功");

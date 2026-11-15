@@ -7,7 +7,7 @@ import {
     updateConfigSchema,
     upsertConfigSchema,
     batchUpdateConfigSchema,
-} from "../router-schema/siteConfig.schema.js";
+} from "@blog/shared/schema/siteConfig";
 
 const router = Router();
 

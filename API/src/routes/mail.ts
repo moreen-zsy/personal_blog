@@ -2,7 +2,7 @@ import { Router } from "express";
 import { mailController } from "../controller/mail.controller.js";
 import { authenticate, requireAdmin } from "../middlewares/auth.js";
 import { validate } from "../middlewares/validate.js";
-import { sendBatchMailSchema } from "../router-schema/mail.schema.js";
+import { sendBatchMailSchema } from "@blog/shared/schema/mail";
 
 const router = Router();
 

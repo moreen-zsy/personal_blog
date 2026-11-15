@@ -29,6 +29,18 @@ export default function (sequelize: Sequelize) {
         foreignKey: "userId",
         as: "uploads",
       });
+      User.hasMany(models.Book as ModelStatic<Model>, {
+        foreignKey: "ownerId",
+        as: "books",
+      });
+      User.hasMany(models.UserInteraction as ModelStatic<Model>, {
+        foreignKey: "userId",
+        as: "interactions",
+      });
+      User.hasMany(models.UserBookShelf as ModelStatic<Model>, {
+        foreignKey: "userId",
+        as: "shelves",
+      });
     }
   }
 

@@ -9,7 +9,7 @@ import {
     updateUserSchema,
     updateUserStatusSchema,
     updateUserRoleSchema,
-} from "../router-schema/user.schema.js";
+} from "@blog/shared/schema/user";
 
 const router = Router();
 

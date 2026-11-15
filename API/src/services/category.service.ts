@@ -1,13 +1,16 @@
-import slugify from "slugify";
 import createHttpError from "http-errors";
+import db from "../models/index.cjs";
 import { categoryDao } from "../dao/category.dao.js";
-import { getOrSet, delCache } from "../utils/cache.js";
+import { getOrSet, delCache, delCachePattern } from "../utils/cache.js";
+import { makeSlug } from "../utils/slug.js";
+
+const { Article } = db;
 
 export interface CreateCategoryDto {
     name: string;
     description?: string;
     icon?: string;
-    parentId?: number | bigint;
+    parentId?: number | bigint | null;
     sortOrder?: number;
 }
 
@@ -15,7 +18,7 @@ export interface UpdateCategoryDto {
     name?: string;
     description?: string;
     icon?: string;
-    parentId?: number | bigint;
+    parentId?: number | bigint | null;
     sortOrder?: number;
 }
 
@@ -76,11 +79,7 @@ export const categoryService = {
     },
 
     create: async (dto: CreateCategoryDto) => {
-        const slug = slugify(dto.name, {
-            lower: true,
-            strict: true,
-            locale: "zh",
-        });
+        const slug = makeSlug(dto.name, "category", 50);
         const existCategory = await categoryDao.findBySlug(slug);
         if (existCategory) {
             throw createHttpError(409, "分类已存在", {
@@ -110,11 +109,7 @@ export const categoryService = {
 
         // 如果名称变了，更新 slug
         if (dto.name && dto.name !== category.name) {
-            const slug = slugify(dto.name, {
-                lower: true,
-                strict: true,
-                locale: "zh",
-            });
+            const slug = makeSlug(dto.name, "category", 50);
             const existCategory = await categoryDao.findBySlug(slug);
             if (existCategory && existCategory.id !== id) {
                 throw createHttpError(409, "分类名称已存在", {
@@ -126,6 +121,8 @@ export const categoryService = {
 
         await categoryDao.update(id, updateData);
         await delCache("category:tree", "category:withCount");
+        // 分类名会出现在文章响应里，改名后清掉文章缓存
+        await delCachePattern("api:GET:/api/articles*");
         return categoryDao.findById(id);
     },
 
@@ -136,7 +133,11 @@ export const categoryService = {
                 code: "CATEGORY_NOT_FOUND",
             });
         }
+        // 先把文章置为未分类，避免留下指向已删除分类的悬空 id
+        await Article.update({ categoryId: null }, { where: { categoryId: id } });
         await categoryDao.deleteById(id);
-        await delCache("category:tree", "category:withCount");
+        // 该分类下的标签会被外键置为未归类，标签云缓存需要一起失效
+        await delCache("category:tree", "category:withCount", "tag:cloud");
+        await delCachePattern("api:GET:/api/articles*");
     },
 };

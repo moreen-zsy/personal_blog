@@ -7,3 +7,6 @@ export { commentService } from "./comment.service.js";
 export { linkService } from "./link.service.js";
 export { uploadService } from "./upload.service.js";
 export { siteConfigService } from "./siteConfig.service.js";
+export { bookService } from "./book.service.js";
+export { bookUploadService } from "./bookUpload.service.js";
+export { interactionService } from "./interaction.service.js";

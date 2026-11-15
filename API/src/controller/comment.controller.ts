@@ -19,7 +19,7 @@ class CommentController extends BaseController {
 
   byArticle = async (req: Request, res: Response, next: NextFunction) => {
     try {
-      const { articleId } = req.params;
+      const articleId = String(req.params.articleId);
       const { page = 1, pageSize = 20 } = req.query;
       const result = await commentService.getByArticle(
         BigInt(articleId),
@@ -63,7 +63,7 @@ class CommentController extends BaseController {
 
   reply = async (req: Request, res: Response, next: NextFunction) => {
     try {
-      const { id } = req.params;
+      const id = String(req.params.id);
       const ip = req.ip || "0.0.0.0";
       const userAgent = req.headers["user-agent"] || "";
       const comment = await commentService.reply(
@@ -81,7 +81,7 @@ class CommentController extends BaseController {
 
   update = async (req: Request, res: Response, next: NextFunction) => {
     try {
-      const { id } = req.params;
+      const id = String(req.params.id);
       const comment = await commentService.update(BigInt(id), req.body);
       this.ok(res, comment, "更新成功");
     } catch (err) {
@@ -91,7 +91,7 @@ class CommentController extends BaseController {
 
   approve = async (req: Request, res: Response, next: NextFunction) => {
     try {
-      const { id } = req.params;
+      const id = String(req.params.id);
       await commentService.approve(BigInt(id));
       this.ok(res, null, "审核通过");
     } catch (err) {
@@ -101,7 +101,7 @@ class CommentController extends BaseController {
 
   reject = async (req: Request, res: Response, next: NextFunction) => {
     try {
-      const { id } = req.params;
+      const id = String(req.params.id);
       await commentService.reject(BigInt(id));
       this.ok(res, null, "已拒绝");
     } catch (err) {
@@ -111,7 +111,7 @@ class CommentController extends BaseController {
 
   remove = async (req: Request, res: Response, next: NextFunction) => {
     try {
-      const { id } = req.params;
+      const id = String(req.params.id);
       await commentService.delete(BigInt(id));
       this.ok(res, null, "删除成功");
     } catch (err) {

@@ -3,6 +3,11 @@
   "module": "index.ts",
   "type": "module",
   "private": true,
+  "exports": {
+    "./trpc": {
+      "types": "./dist-types/trpc/index.d.ts"
+    }
+  },
   "scripts": {
     "dev": "bun run --watch ./src/index.ts --env development",
     "prod": " bun run --watch ./src/index.ts --env production",
@@ -10,7 +15,11 @@
     "swagger": "node swagger.cjs"
   },
   "dependencies": {
+    "@blog/shared": "workspace:*",
     "@dotenvx/dotenvx": "^1.69.1",
+    "@trpc/client": "^11.28.0",
+    "@trpc/server": "^11.28.0",
+    "adm-zip": "^0.6.1",
     "bcryptjs": "catalog:backend",
     "compression": "catalog:backend",
     "cors": "catalog:backend",
@@ -49,6 +58,7 @@
     "@types/cors": "catalog:backend-types",
     "@types/express": "catalog:backend-types",
     "@types/http-errors": "^2.0.5",
+    "@types/jsdom": "^30.0.0",
     "@types/jsonwebtoken": "catalog:backend-types",
     "@types/lodash": "catalog:backend-types",
     "@types/morgan": "catalog:backend-types",

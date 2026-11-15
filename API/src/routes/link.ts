@@ -7,7 +7,7 @@ import {
     createLinkSchema,
     updateLinkSchema,
     updateLinkStatusSchema,
-} from "../router-schema/link.schema.js";
+} from "@blog/shared/schema/link";
 
 const router = Router();
 

@@ -1,0 +1,12 @@
+// API/tsconfig.types.json
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "noEmit": false,
+    "declaration": true,
+    "emitDeclarationOnly": true,
+    "outDir": "./dist-types",
+    "noEmitOnError": false,
+  },
+  "include": ["src/trpc/**/*"],
+}

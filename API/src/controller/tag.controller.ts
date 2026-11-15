@@ -28,7 +28,7 @@ class TagController extends BaseController {
 
   detail = async (req: Request, res: Response, next: NextFunction) => {
     try {
-      const { id } = req.params;
+      const id = String(req.params.id);
       const tag = await tagService.getById(BigInt(id));
       this.ok(res, tag);
     } catch (err) {
@@ -38,7 +38,7 @@ class TagController extends BaseController {
 
   detailBySlug = async (req: Request, res: Response, next: NextFunction) => {
     try {
-      const { slug } = req.params;
+      const slug = String(req.params.slug);
       const tag = await tagService.getBySlug(slug);
       this.ok(res, tag);
     } catch (err) {
@@ -57,7 +57,7 @@ class TagController extends BaseController {
 
   update = async (req: Request, res: Response, next: NextFunction) => {
     try {
-      const { id } = req.params;
+      const id = String(req.params.id);
       const tag = await tagService.update(BigInt(id), req.body);
       this.ok(res, tag, "更新成功");
     } catch (err) {
@@ -67,7 +67,7 @@ class TagController extends BaseController {
 
   remove = async (req: Request, res: Response, next: NextFunction) => {
     try {
-      const { id } = req.params;
+      const id = String(req.params.id);
       await tagService.delete(BigInt(id));
       this.ok(res, null, "删除成功");
     } catch (err) {

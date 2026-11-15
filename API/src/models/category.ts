@@ -26,6 +26,10 @@ export default function (sequelize: Sequelize) {
         foreignKey: "parentId",
         as: "children",
       });
+      Category.hasMany(models.Tag as ModelStatic<Model>, {
+        foreignKey: "categoryId",
+        as: "tags",
+      });
     }
   }
 

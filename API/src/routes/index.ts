@@ -1,6 +1,8 @@
 import { Router } from "express";
 import authRoutes from "./auth.js";
 import articleRoutes from "./article.js";
+import bookRoutes from "./book.js";
+import bookCategoryRoutes from "./bookCategory.js";
 import categoryRoutes from "./category.js";
 import tagRoutes from "./tag.js";
 import commentRoutes from "./comment.js";
@@ -52,6 +54,8 @@ router.get("/health", async (_req, res) => {
 // API 路由挂载
 router.use("/auth", authRoutes);
 router.use("/articles", articleRoutes);
+router.use("/books", bookRoutes);
+router.use("/book-categories", bookCategoryRoutes);
 router.use("/categories", categoryRoutes);
 router.use("/tags", tagRoutes);
 router.use("/comments", commentRoutes);

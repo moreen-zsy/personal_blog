@@ -6,3 +6,6 @@ export { commentDao } from "./comment.dao.js";
 export { linkDao } from "./link.dao.js";
 export { uploadDao } from "./upload.dao.js";
 export { siteConfigDao } from "./siteConfig.dao.js";
+export { bookDao } from "./book.dao.js";
+export { interactionDao } from "./interaction.dao.js";
+export { shelfDao } from "./shelf.dao.js";

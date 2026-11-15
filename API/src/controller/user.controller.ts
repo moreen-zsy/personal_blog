@@ -19,7 +19,7 @@ class UserController extends BaseController {
 
   detail = async (req: Request, res: Response, next: NextFunction) => {
     try {
-      const { id } = req.params;
+      const id = String(req.params.id);
       const user = await userService.getById(BigInt(id));
       this.ok(res, user);
     } catch (err) {
@@ -38,7 +38,7 @@ class UserController extends BaseController {
 
   update = async (req: Request, res: Response, next: NextFunction) => {
     try {
-      const { id } = req.params;
+      const id = String(req.params.id);
       const user = await userService.update(BigInt(id), req.body);
       this.ok(res, user, "更新成功");
     } catch (err) {
@@ -48,7 +48,7 @@ class UserController extends BaseController {
 
   updateStatus = async (req: Request, res: Response, next: NextFunction) => {
     try {
-      const { id } = req.params;
+      const id = String(req.params.id);
       const { status } = req.body;
       await userService.updateStatus(BigInt(id), Number(status));
       this.ok(res, null, "状态更新成功");
@@ -59,7 +59,7 @@ class UserController extends BaseController {
 
   updateRole = async (req: Request, res: Response, next: NextFunction) => {
     try {
-      const { id } = req.params;
+      const id = String(req.params.id);
       const { role } = req.body;
       await userService.updateRole(BigInt(id), Number(role));
       this.ok(res, null, "角色更新成功");
@@ -70,7 +70,7 @@ class UserController extends BaseController {
 
   remove = async (req: Request, res: Response, next: NextFunction) => {
     try {
-      const { id } = req.params;
+      const id = String(req.params.id);
       await userService.delete(BigInt(id));
       this.ok(res, null, "删除成功");
     } catch (err) {

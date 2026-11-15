@@ -12,8 +12,8 @@ export interface MailRecipient {
 }
 
 export interface SendBatchMailDto {
-  /** 收件人：字符串列表（无个性化）或 {to, data} 对象列表（含个性化变量） */
-  recipients: string[] | MailRecipient[];
+  /** 收件人：字符串（无个性化）或 {to, data} 对象（含个性化变量），可混用 */
+  recipients: (string | MailRecipient)[];
   subject: string;
   /** 正文模板，支持 {变量名} 占位符，如 "你好 {name}" */
   html: string;

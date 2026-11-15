@@ -7,7 +7,7 @@ import {
     registerSchema,
     sendCodeSchema,
     changePasswordSchema,
-} from "../router-schema/auth.schema.js";
+} from "@blog/shared/schema/auth";
 
 const router = Router();
 

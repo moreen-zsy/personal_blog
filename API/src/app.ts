@@ -4,8 +4,11 @@ import helmet from "helmet";
 import compression from "compression";
 import morgan from "morgan";
 import swaggerUi from "swagger-ui-express";
+import { createExpressMiddleware } from "@trpc/server/adapters/express";
 import { errorHandler } from "./middlewares/error.js";
 import routes from "./routes/index.js";
+import { appRouter } from "./trpc/routers/index.js";
+import { createContext } from "./trpc/context.js";
 import path from "path";
 import { fileURLToPath } from "url";
 
@@ -16,10 +19,20 @@ console.info("🚀 ~ __dirname:", __dirname);
 
 const app = express();
 
-// Swagger 文档
-const swaggerDocument = await import(path.join(__dirname, "../swagger.json"), {
-  assert: { type: "json" },
-});
+// BIGINT 主键在 JSON 中统一转为字符串，避免 JSON.stringify 抛错
+app.set("json replacer", (_key: string, value: unknown) =>
+  typeof value === "bigint" ? value.toString() : value
+);
+
+// Swagger 文档（swagger.json 由 `bun run swagger` 生成；未配置时跳过，不阻断启动）
+let swaggerDocument: { default: object } = { default: {} };
+try {
+  swaggerDocument = await import(path.join(__dirname, "../swagger.json"), {
+    with: { type: "json" },
+  });
+} catch {
+  console.warn("[swagger] swagger.json 未生成，/api-docs 不可用");
+}
 app.use("/api-docs", swaggerUi.serve, swaggerUi.setup(swaggerDocument.default));
 
 // 安全中间件
@@ -41,7 +54,7 @@ app.use((req, res, next) => {
   if (req.path.startsWith("/uploads")) {
     res.set("Cache-Control", "public, max-age=3600");
     res.set("Expires", new Date(Date.now() + 3600_000).toUTCString());
-  } else if (req.path.startsWith("/api")) {
+  } else if (req.path.startsWith("/api") || req.path.startsWith("/trpc")) {
     res.set("Cache-Control", "no-cache");
   }
   next();
@@ -50,7 +63,17 @@ app.use((req, res, next) => {
 // 静态资源
 app.use("/uploads", express.static(path.join(__dirname, "../uploads")));
 
-// API 路由
+// tRPC 路由（新路由层）：POST /trpc/<router>.<procedure>
+// 示例：POST /trpc/auth.login、GET /trpc/article.published?input=...
+app.use(
+  "/trpc",
+  createExpressMiddleware({
+    router: appRouter,
+    createContext,
+  })
+);
+
+// 旧版 REST 路由：保留以兼容尚未迁移的前端（已标记 deprecated，迁移完成后可移除）
 app.use("/api", routes);
 
 // 404

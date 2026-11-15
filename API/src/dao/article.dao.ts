@@ -13,7 +13,32 @@ export interface ArticleQuery {
     isRecommend?: number;
 }
 
+export interface PublishedArticleQuery {
+    categoryId?: number | bigint;
+    tagId?: number | bigint;
+    keyword?: string;
+    sort?: string;
+}
+
+const publishedOrder = (sort?: string): any => {
+    switch (sort) {
+        case "publishedAt:asc":
+            return [["publishedAt", "ASC"]];
+        case "viewCount:desc":
+            return [["viewCount", "DESC"], ["publishedAt", "DESC"]];
+        case "likeCount:desc":
+            return [["likeCount", "DESC"], ["publishedAt", "DESC"]];
+        case "favoriteCount:desc":
+            return [["favoriteCount", "DESC"], ["publishedAt", "DESC"]];
+        case "commentCount:desc":
+            return [["commentCount", "DESC"], ["publishedAt", "DESC"]];
+        default:
+            return [["isTop", "DESC"], ["publishedAt", "DESC"]];
+    }
+};
+
 export const articleDao = {
+    /** 可以主动选择是否查询内容 */
     findById: (id: number | bigint, includeContent = false) =>
         Article.findByPk(id, {
             attributes: includeContent
@@ -82,8 +107,18 @@ export const articleDao = {
                     as: "category",
                     attributes: ["id", "name", "slug"],
                 },
-                { model: Tag, as: "tags", through: { attributes: [] } },
+                {
+                    model: Tag,
+                    as: "tags",
+                    through: { attributes: [] },
+                    ...(query.tagId
+                        ? { where: { id: query.tagId }, required: true }
+                        : {}),
+                },
             ],
+            // hasMany(tags) 会让 findAndCountAll 的 count 按 join 行数放大，
+            // 必须始终 distinct，否则分页总数会虚高（10 篇显示 25）。
+            distinct: true,
             limit: pageSize,
             offset: (page - 1) * pageSize,
             order: [
@@ -94,11 +129,24 @@ export const articleDao = {
     },
     /**
      * 获取已发布文章信息（不包括内容）
-     *
+     * - 从关联的User Category Tag 表中获取信息。
      */
-    findPublished: (page = 1, pageSize = 10) =>
-        Article.findAndCountAll({
-            where: { status: 1 },
+    findPublished: (
+        query: PublishedArticleQuery = {},
+        page = 1,
+        pageSize = 10
+    ) => {
+        const where: WhereOptions = { status: 1 };
+        if (query.categoryId) where.categoryId = query.categoryId;
+        if (query.keyword) {
+            where[Op.or as any] = [
+                { title: { [Op.like]: `%${query.keyword}%` } },
+                { summary: { [Op.like]: `%${query.keyword}%` } },
+            ];
+        }
+
+        return Article.findAndCountAll({
+            where,
             attributes: { exclude: ["content", "htmlContent"] },
             include: [
                 {
@@ -111,15 +159,21 @@ export const articleDao = {
                     as: "category",
                     attributes: ["id", "name", "slug"],
                 },
-                { model: Tag, as: "tags", through: { attributes: [] } },
+                {
+                    model: Tag,
+                    as: "tags",
+                    through: { attributes: [] },
+                    ...(query.tagId
+                        ? { where: { id: query.tagId }, required: true }
+                        : {}),
+                },
             ],
+            distinct: true,
             limit: pageSize,
             offset: (page - 1) * pageSize,
-            order: [
-                ["isTop", "DESC"],
-                ["publishedAt", "DESC"],
-            ],
-        }),
+            order: publishedOrder(query.sort),
+        });
+    },
 
     findByTag: (tagId: number | bigint, page = 1, pageSize = 10) =>
         Article.findAndCountAll({
@@ -143,6 +197,7 @@ export const articleDao = {
                     through: { attributes: [] },
                 },
             ],
+            distinct: true,
             limit: pageSize,
             offset: (page - 1) * pageSize,
             order: [["publishedAt", "DESC"]],
@@ -216,6 +271,7 @@ export const articleDao = {
                 "authorId",
                 "viewCount",
                 "likeCount",
+                "favoriteCount",
                 "commentCount",
                 "isTop",
                 "isRecommend",

@@ -19,7 +19,7 @@ class UploadController extends BaseController {
 
   detail = async (req: Request, res: Response, next: NextFunction) => {
     try {
-      const { id } = req.params;
+      const id = String(req.params.id);
       const upload = await uploadService.getById(BigInt(id));
       this.ok(res, upload);
     } catch (err) {
@@ -38,7 +38,7 @@ class UploadController extends BaseController {
 
   remove = async (req: Request, res: Response, next: NextFunction) => {
     try {
-      const { id } = req.params;
+      const id = String(req.params.id);
       await uploadService.delete(BigInt(id));
       this.ok(res, null, "删除成功");
     } catch (err) {

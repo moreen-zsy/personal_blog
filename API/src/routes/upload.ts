@@ -6,7 +6,7 @@ import {
     uploadIdParamSchema,
     uploadQuerySchema,
     uploadBatchDeleteSchema,
-} from "../router-schema/upload.schema.js";
+} from "@blog/shared/schema/upload";
 
 const router = Router();
 

@@ -37,6 +37,8 @@ export default function (sequelize: Sequelize) {
       modelName: "ArticleTag",
       tableName: "article_tags",
       timestamps: true,
+      createdAt: "createdAt",
+      updatedAt: false,
       underscored: true,
       indexes: [
         {

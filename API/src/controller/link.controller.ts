@@ -23,7 +23,7 @@ class LinkController extends BaseController {
 
   detail = async (req: Request, res: Response, next: NextFunction) => {
     try {
-      const { id } = req.params;
+      const id = String(req.params.id);
       const link = await linkService.getById(BigInt(id));
       this.ok(res, link);
     } catch (err) {
@@ -42,7 +42,7 @@ class LinkController extends BaseController {
 
   update = async (req: Request, res: Response, next: NextFunction) => {
     try {
-      const { id } = req.params;
+      const id = String(req.params.id);
       const link = await linkService.update(BigInt(id), req.body);
       this.ok(res, link, "更新成功");
     } catch (err) {
@@ -52,7 +52,7 @@ class LinkController extends BaseController {
 
   updateStatus = async (req: Request, res: Response, next: NextFunction) => {
     try {
-      const { id } = req.params;
+      const id = String(req.params.id);
       const { status } = req.body;
       await linkService.updateStatus(BigInt(id), Number(status));
       this.ok(res, null, "状态更新成功");
@@ -63,7 +63,7 @@ class LinkController extends BaseController {
 
   remove = async (req: Request, res: Response, next: NextFunction) => {
     try {
-      const { id } = req.params;
+      const id = String(req.params.id);
       await linkService.delete(BigInt(id));
       this.ok(res, null, "删除成功");
     } catch (err) {

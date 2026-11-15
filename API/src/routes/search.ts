@@ -1,7 +1,7 @@
 import { Router } from "express";
 import { searchController } from "../controller/search.controller.js";
 import { validate } from "../middlewares/validate.js";
-import { searchQuerySchema } from "../router-schema/search.schema.js";
+import { searchQuerySchema } from "@blog/shared/schema/search";
 
 const router = Router();
 

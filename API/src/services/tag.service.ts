@@ -1,16 +1,31 @@
-import slugify from "slugify";
 import createHttpError from "http-errors";
+import db from "../models/index.cjs";
 import { tagDao } from "../dao/tag.dao.js";
-import { getOrSet, delCache } from "../utils/cache.js";
+import { getOrSet, delCache, delCachePattern } from "../utils/cache.js";
+import { makeSlug } from "../utils/slug.js";
+
+const { ArticleTag, Category } = db;
 
 export interface CreateTagDto {
     name: string;
     color?: string;
+    categoryId: number | bigint;
 }
 
 export interface UpdateTagDto {
     name?: string;
     color?: string;
+    categoryId?: number | bigint | null;
+}
+
+async function assertCategory(categoryId: number | bigint | null | undefined) {
+    if (categoryId === null || categoryId === undefined) return;
+    const category = await Category.findByPk(categoryId);
+    if (!category) {
+        throw createHttpError(400, "所属分类不存在", {
+            code: "CATEGORY_NOT_FOUND",
+        });
+    }
 }
 
 export const tagService = {
@@ -45,12 +60,9 @@ export const tagService = {
         if (existTag) {
             throw createHttpError(409, "标签已存在", { code: "TAG_EXISTS" });
         }
+        await assertCategory(dto.categoryId);
 
-        const slug = slugify(dto.name, {
-            lower: true,
-            strict: true,
-            locale: "zh",
-        });
+        const slug = makeSlug(dto.name, "tag", 50);
         const tag = await tagDao.create({
             ...dto,
             slug,
@@ -67,6 +79,7 @@ export const tagService = {
         }
 
         const updateData: any = { ...dto };
+        await assertCategory(dto.categoryId);
 
         // 如果名称变了，更新 slug
         if (dto.name && dto.name !== tag.name) {
@@ -76,15 +89,13 @@ export const tagService = {
                     code: "TAG_EXISTS",
                 });
             }
-            updateData.slug = slugify(dto.name, {
-                lower: true,
-                strict: true,
-                locale: "zh",
-            });
+            updateData.slug = makeSlug(dto.name, "tag", 50);
         }
 
         await tagDao.update(id, updateData);
         await delCache("tag:cloud");
+        // 标签名会出现在文章响应里，改名后清掉文章缓存
+        await delCachePattern("api:GET:/api/articles*");
         return tagDao.findById(id);
     },
 
@@ -93,8 +104,11 @@ export const tagService = {
         if (!tag) {
             throw createHttpError(404, "标签不存在", { code: "TAG_NOT_FOUND" });
         }
+        // 先清掉文章-标签关联，避免留下悬空 tag_id
+        await ArticleTag.destroy({ where: { tagId: id } });
         await tagDao.deleteById(id);
         await delCache("tag:cloud");
+        await delCachePattern("api:GET:/api/articles*");
     },
 
     // 批量创建或获取标签
@@ -107,11 +121,7 @@ export const tagService = {
 
             let tag = await tagDao.findByName(trimmedName);
             if (!tag) {
-                const slug = slugify(trimmedName, {
-                    lower: true,
-                    strict: true,
-                    locale: "zh",
-                });
+                const slug = makeSlug(trimmedName, "tag", 50);
                 tag = await tagDao.create({
                     name: trimmedName,
                     slug,

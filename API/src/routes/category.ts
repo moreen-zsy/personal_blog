@@ -1,13 +1,13 @@
 import { Router } from "express";
 import { categoryController } from "../controller/category.controller.js";
-import { authenticate } from "../middlewares/auth.js";
+import { authenticate, requireAdmin } from "../middlewares/auth.js";
 import { validate } from "../middlewares/validate.js";
 import {
     categoryIdParamSchema,
     categorySlugParamSchema,
     createCategorySchema,
     updateCategorySchema,
-} from "../router-schema/category.schema.js";
+} from "@blog/shared/schema/category";
 
 const router = Router();
 
@@ -30,18 +30,21 @@ router.get("/", authenticate, categoryController.list);
 router.post(
     "/",
     authenticate,
+    requireAdmin,
     validate({ body: createCategorySchema }),
     categoryController.create
 );
 router.put(
     "/:id",
     authenticate,
+    requireAdmin,
     validate({ params: categoryIdParamSchema, body: updateCategorySchema }),
     categoryController.update
 );
 router.delete(
     "/:id",
     authenticate,
+    requireAdmin,
     validate({ params: categoryIdParamSchema }),
     categoryController.remove
 );
