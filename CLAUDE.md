@@ -20,6 +20,11 @@ npm start
 
 # 运行测试
 npm test
+
+# API（NestJS 重构版 API-nest/）常用命令
+bun run start:dev        # 开发启动
+bun run build:api        # 生产构建
+bun run test             # Jest 测试（单测 + e2e）
 ```
 
 ## Project Structure
@@ -34,6 +39,15 @@ npm test
 ├── package.json        # 项目配置
 └── node_modules/       # 依赖包
 ```
+
+## API-nest（NestJS 重构版 API，当前默认后端）
+
+- 位置：`API-nest/`，workspace 包 `@blog/api-nest`，详见 `API-nest/README.md`
+- 由 `API/`（Express + Bun）重构而来：HTTP 层为 NestJS（控制器/守卫/zod 管道/响应拦截器/异常过滤器），
+  业务与数据层（services/dao/models/trpc）自 `API/` 平移，响应契约完全兼容
+- REST 挂载在 `/api/*`，tRPC 在 `/trpc/*`，Swagger 在 `/api-docs`
+- 测试：`bun run test`（Jest + ts-jest + supertest，数据层 mock）
+- 旧版 `API/` 保留，通过 `bun run start:dev:legacy` 运行
 
 ## Technology Stack
 

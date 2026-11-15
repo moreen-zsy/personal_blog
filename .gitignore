@@ -29,3 +29,10 @@ dist-ssr
 
 
 docs/
+
+# 运行时数据与本地工具配置
+API/backups/
+API/uploads/
+API/dist-types/
+.claude/
+.zed/
