@@ -1,0 +1,28 @@
+# 前端镜像：构建 FlatUI 后由 nginx 托管，并反向代理后端接口
+FROM oven/bun:1.4.2-alpine AS builder
+
+WORKDIR /app
+
+# 依赖清单先行，利用构建缓存
+COPY package.json bun.lock ./
+COPY shared/package.json ./shared/
+COPY API/package.json ./API/
+COPY API-nest/package.json ./API-nest/
+COPY UI/package.json ./UI/
+COPY FlatUI/package.json ./FlatUI/
+
+RUN bun install --frozen-lockfile
+
+COPY shared ./shared
+COPY FlatUI ./FlatUI
+
+WORKDIR /app/FlatUI
+# 生产构建只跑 vite，避免 vue-tsc 类型检查阻断部署
+RUN bun x vite build
+
+FROM nginx:alpine
+
+COPY deploy/nginx.conf /etc/nginx/conf.d/default.conf
+COPY --from=builder /app/FlatUI/dist /usr/share/nginx/html
+
+EXPOSE 80

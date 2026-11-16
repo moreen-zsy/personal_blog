@@ -1,0 +1,14 @@
+.git
+.gitignore
+.vscode
+.zed
+.claude
+**/node_modules
+**/dist
+**/dist-types
+**/logs
+API/uploads
+**/*.log
+.env
+.env.*
+!.env.production.example
