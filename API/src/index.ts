@@ -8,14 +8,43 @@ import { parseArgs } from "./utils/parseArgs.js";
 const argv = process.argv.slice(2);
 /** 将输入参数，转换为键值对。 */
 const { options } = parseArgs(argv);
+const isProduction = options.env === "production";
+// 让 Sequelize 的 config.json 选择正确的环境，而不是回退到 development
+if (isProduction) process.env.NODE_ENV = "production";
+else if (options.env === "development") process.env.NODE_ENV = "development";
+
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const rootDir = path.resolve(__dirname, "../..");
-const envFile =
-    options.env && options.env === "production"
-        ? path.join(rootDir, ".env.production")
-        : path.join(rootDir, ".env.development");
+const envFile = isProduction
+    ? path.join(rootDir, ".env.production")
+    : path.join(rootDir, ".env.development");
 
 config({ path: envFile });
+
+// 生产环境缺少关键配置时直接退出，避免带着空密码/默认密钥启动
+if (isProduction) {
+    const required = [
+        "DB_HOST",
+        "DB_PORT",
+        "DB_NAME",
+        "DB_USER",
+        "DB_PASSWORD",
+        "REDIS_HOST",
+        "REDIS_PORT",
+        "REDIS_PASSWORD",
+        "MEILI_HOST",
+        "MEILI_MASTER_KEY",
+        "JWT_SECRET",
+    ];
+    const missing = required.filter((key) => !process.env[key]?.trim());
+    if (missing.length > 0) {
+        console.error(
+            `[env] 生产环境缺少必需配置: ${missing.join(", ")}`
+        );
+        console.error(`[env] 请检查 ${envFile}`);
+        process.exit(1);
+    }
+}
 
 // 环境变量已注入，此时再动态加载应用及 Redis 模块（保证能读到 REDIS_PASSWORD）
 const logger = (await import("./utils/logger.js")).default;

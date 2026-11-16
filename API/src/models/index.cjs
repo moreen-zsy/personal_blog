@@ -12,7 +12,20 @@ const basename = path.basename(__filename);
 const env = process.env.NODE_ENV || "development";
 
 // 加载对应环境的配置文件
-const config = require(__dirname + "/../config/config.json")[env];
+const fileConfig =
+  require(__dirname + "/../config/config.json")[env] ||
+  require(__dirname + "/../config/config.json").development;
+
+// 环境变量优先，config.json 仅作为本地开发的兜底
+const config = {
+  ...fileConfig,
+  host: process.env.DB_HOST || fileConfig.host,
+  port: process.env.DB_PORT ? Number(process.env.DB_PORT) : fileConfig.port,
+  database: process.env.DB_NAME || fileConfig.database,
+  username: process.env.DB_USER || fileConfig.username,
+  password: process.env.DB_PASSWORD ?? fileConfig.password,
+  logging: env === "production" ? false : fileConfig.logging,
+};
 
 // 用于存储所有模型和 Sequelize 实例的容器
 const db = {};

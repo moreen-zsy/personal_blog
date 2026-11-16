@@ -15,6 +15,7 @@
     "start:dev": "cd API-nest && bun run start:dev",
     "start:prod": "cd API-nest && bun run start:prod",
     "start:dev:legacy": "cd API && cross-env NODE_ENV=development bun run dev",
+    "start:prod:legacy": "cd API && bun run prod",
     "test": "cd API-nest && bun run test",
     "build": "cross-env NODE_ENV=development bun run env.js",
     "build:api": "cd API-nest && bun run build"
