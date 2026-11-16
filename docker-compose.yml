@@ -1,4 +1,6 @@
-name: myblog
+# 必须与旧容器/数据卷所属的 compose 项目名一致，否则会新建空卷。
+# 旧项目一般是仓库目录名；用 `docker inspect my_blog --format '{{index .Config.Labels "com.docker.compose.project"}}'` 确认。
+name: personal_blog
 
 services:
     mysql:
