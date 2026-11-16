@@ -3,7 +3,7 @@ import { useAuthStore } from "../stores/authStore";
 import { BusinessError, type ApiResponse } from "./type";
 
 const axiosInstance: AxiosInstance = axios.create({
-  baseURL: "http://47.113.218.126:4599",
+  baseURL: "/api",
   timeout: 15000,
   headers: {
     "Content-Type": "application/json",

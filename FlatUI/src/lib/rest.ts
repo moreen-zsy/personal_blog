@@ -7,10 +7,7 @@
 import { createHttpClient, HttpError } from "./fetch";
 import { useAuthStore } from "@/stores/authStore";
 
-export const API_BASE_URL = String(import.meta.env.VITE_API_BASE_URL || "http://47.113.218.126:4599").replace(
-  /\/$/,
-  ""
-);
+export const API_BASE_URL = String(import.meta.env.VITE_API_BASE_URL || "/api").replace(/\/$/, "");
 
 export const restHttp = createHttpClient({
   baseURL: `${API_BASE_URL}/api/`,
