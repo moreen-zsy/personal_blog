@@ -7,7 +7,9 @@
 import { createHttpClient, HttpError } from "./fetch";
 import { useAuthStore } from "@/stores/authStore";
 
-export const API_BASE_URL = String(import.meta.env.VITE_API_BASE_URL || "/api").replace(/\/$/, "");
+// 默认留空 = 同源相对路径（/api/...），由 vite proxy / nginx 转发到后端 4599。
+// 若前端部署在独立静态服务器且没有反向代理，可填完整后端地址，如 http://47.113.218.126:4599
+export const API_BASE_URL = String(import.meta.env.VITE_API_BASE_URL || "").replace(/\/$/, "");
 
 export const restHttp = createHttpClient({
   baseURL: `${API_BASE_URL}/api/`,

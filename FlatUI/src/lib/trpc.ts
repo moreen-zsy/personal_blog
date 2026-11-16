@@ -1,7 +1,7 @@
 /**
  * tRPC 客户端
  *
- * - 地址默认 /api/trpc，可用 VITE_API_BASE_URL 覆盖
+ * - 地址默认 /trpc（后端 tRPC 挂在根路径），可用 VITE_API_BASE_URL 覆盖
  * - 每次请求从 authStore 同步读取 token，拼成 Bearer 头
  * - 统一收口错误解析：HTTP 错误消息、zod 字段级 issues
  */
@@ -9,7 +9,7 @@ import { createTRPCClient, httpBatchLink, TRPCClientError } from "@trpc/client";
 import { useAuthStore } from "@/stores/authStore";
 import type { AppRouter } from "./trpc-types";
 
-const API_BASE_URL = String(import.meta.env.VITE_API_BASE_URL || "/api").replace(/\/$/, "");
+const API_BASE_URL = String(import.meta.env.VITE_API_BASE_URL || "").replace(/\/$/, "");
 
 export const trpc = createTRPCClient<AppRouter>({
   links: [
