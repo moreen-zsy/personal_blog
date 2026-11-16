@@ -7,9 +7,10 @@
 import { createHttpClient, HttpError } from "./fetch";
 import { useAuthStore } from "@/stores/authStore";
 
-export const API_BASE_URL = String(
-  import.meta.env.VITE_API_BASE_URL || "http://localhost:4599"
-).replace(/\/$/, "");
+export const API_BASE_URL = String(import.meta.env.VITE_API_BASE_URL || "http://47.113.218.126:4599").replace(
+  /\/$/,
+  ""
+);
 
 export const restHttp = createHttpClient({
   baseURL: `${API_BASE_URL}/api/`,
@@ -51,9 +52,7 @@ export function pageResult<T>(envelope: ApiEnvelope<T[]>): PageResult<T> {
 
 export function apiErrorMessage(error: unknown): string {
   if (error instanceof HttpError) {
-    const data = error.data as
-      | { message?: string; errors?: { field: string; message: string }[] }
-      | undefined;
+    const data = error.data as { message?: string; errors?: { field: string; message: string }[] } | undefined;
     if (data?.errors?.length) {
       return data.errors.map((e) => `${e.field}: ${e.message}`).join("; ");
     }
@@ -63,8 +62,7 @@ export function apiErrorMessage(error: unknown): string {
   return error instanceof Error ? error.message : "请求失败，请稍后重试";
 }
 
-export const isUnauthorized = (error: unknown): boolean =>
-  error instanceof HttpError && error.status === 401;
+export const isUnauthorized = (error: unknown): boolean => error instanceof HttpError && error.status === 401;
 
 export const assetUrl = (value?: string | null): string => {
   if (!value) return "";

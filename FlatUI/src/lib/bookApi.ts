@@ -7,9 +7,7 @@
 import { createHttpClient } from "./fetch";
 import { useAuthStore } from "@/stores/authStore";
 
-const API_BASE_URL = String(
-  import.meta.env.VITE_API_BASE_URL || "http://localhost:4599"
-).replace(/\/$/, "");
+const API_BASE_URL = String(import.meta.env.VITE_API_BASE_URL || "").replace(/\/$/, "");
 
 const TEST_TOKEN_KEY = "blog.bookApiTest.token";
 
@@ -151,31 +149,24 @@ export interface InteractionResult {
 /* ------------------------------ 便捷方法 ------------------------------ */
 
 export const bookApi = {
-  list: (params: Record<string, unknown>) =>
-    bookHttp.get<ApiEnvelope<BookSummary[]>>("books", { params }),
+  list: (params: Record<string, unknown>) => bookHttp.get<ApiEnvelope<BookSummary[]>>("books", { params }),
 
-  shelf: (params: Record<string, unknown>) =>
-    bookHttp.get<ApiEnvelope<BookSummary[]>>("books/shelf", { params }),
+  shelf: (params: Record<string, unknown>) => bookHttp.get<ApiEnvelope<BookSummary[]>>("books/shelf", { params }),
 
   /** 我的书籍（含草稿/回收站） */
-  mine: (params: Record<string, unknown>) =>
-    bookHttp.get<ApiEnvelope<BookSummary[]>>("books/mine", { params }),
+  mine: (params: Record<string, unknown>) => bookHttp.get<ApiEnvelope<BookSummary[]>>("books/mine", { params }),
 
   /** 管理员书籍列表（全部用户/状态） */
-  admin: (params: Record<string, unknown>) =>
-    bookHttp.get<ApiEnvelope<BookSummary[]>>("books/admin", { params }),
+  admin: (params: Record<string, unknown>) => bookHttp.get<ApiEnvelope<BookSummary[]>>("books/admin", { params }),
 
-  detail: (id: number | string) =>
-    bookHttp.get<ApiEnvelope<BookDetail>>(`books/${id}`),
+  detail: (id: number | string) => bookHttp.get<ApiEnvelope<BookDetail>>(`books/${id}`),
 
-  detailBySlug: (slug: string) =>
-    bookHttp.get<ApiEnvelope<BookDetail>>(`books/slug/${slug}`),
+  detailBySlug: (slug: string) => bookHttp.get<ApiEnvelope<BookDetail>>(`books/slug/${slug}`),
 
   chapter: (bookId: number | string, chapterId: number | string) =>
     bookHttp.get<ApiEnvelope<ChapterResponse>>(`books/${bookId}/chapters/${chapterId}`),
 
-  upload: (form: FormData) =>
-    bookHttp.post<ApiEnvelope<UploadResult>>("books/upload", form, { timeout: 300_000 }),
+  upload: (form: FormData) => bookHttp.post<ApiEnvelope<UploadResult>>("books/upload", form, { timeout: 300_000 }),
 
   update: (id: number | string, data: Record<string, unknown>) =>
     bookHttp.put<ApiEnvelope<BookSummary>>(`books/${id}`, data),
@@ -190,10 +181,8 @@ export const bookApi = {
 
   like: (id: number | string) => bookHttp.post<ApiEnvelope<InteractionResult>>(`books/${id}/like`),
   unlike: (id: number | string) => bookHttp.delete<ApiEnvelope<InteractionResult>>(`books/${id}/like`),
-  favorite: (id: number | string) =>
-    bookHttp.post<ApiEnvelope<InteractionResult>>(`books/${id}/favorite`),
-  unfavorite: (id: number | string) =>
-    bookHttp.delete<ApiEnvelope<InteractionResult>>(`books/${id}/favorite`),
+  favorite: (id: number | string) => bookHttp.post<ApiEnvelope<InteractionResult>>(`books/${id}/favorite`),
+  unfavorite: (id: number | string) => bookHttp.delete<ApiEnvelope<InteractionResult>>(`books/${id}/favorite`),
   view: (id: number | string) => bookHttp.post<ApiEnvelope<{ counted: boolean }>>(`books/${id}/view`),
 };
 

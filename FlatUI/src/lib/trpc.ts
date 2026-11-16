@@ -1,7 +1,7 @@
 /**
  * tRPC 客户端
  *
- * - 地址默认 http://localhost:4599/trpc，可用 VITE_API_BASE_URL 覆盖
+ * - 地址默认 http://47.113.218.126:4599/trpc，可用 VITE_API_BASE_URL 覆盖
  * - 每次请求从 authStore 同步读取 token，拼成 Bearer 头
  * - 统一收口错误解析：HTTP 错误消息、zod 字段级 issues
  */
