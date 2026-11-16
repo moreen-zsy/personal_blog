@@ -9,9 +9,7 @@ import { createTRPCClient, httpBatchLink, TRPCClientError } from "@trpc/client";
 import { useAuthStore } from "@/stores/authStore";
 import type { AppRouter } from "./trpc-types";
 
-const API_BASE_URL = String(
-  import.meta.env.VITE_API_BASE_URL || "http://localhost:4599"
-).replace(/\/$/, "");
+const API_BASE_URL = String(import.meta.env.VITE_API_BASE_URL || "http://47.113.218.126:4599").replace(/\/$/, "");
 
 export const trpc = createTRPCClient<AppRouter>({
   links: [
@@ -47,10 +45,7 @@ export function getTRPCErrorMessage(error: unknown): string {
  * 把服务端的 zod issues 回填到表单字段。
  * @returns 是否至少回填了一个字段（false 表示应该用 toast 展示整体错误）
  */
-export function applyTRPCFieldIssues(
-  error: unknown,
-  setFieldError: (path: string, message: string) => void
-): boolean {
+export function applyTRPCFieldIssues(error: unknown, setFieldError: (path: string, message: string) => void): boolean {
   const issues = getTRPCIssues(error);
 
   for (const issue of issues) {
