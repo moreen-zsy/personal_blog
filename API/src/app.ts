@@ -19,6 +19,10 @@ console.info("🚀 ~ __dirname:", __dirname);
 
 const app = express();
 
+// 生产环境位于宿主机 nginx / 容器 nginx 之后，
+// 信任内网代理转发，保证 req.ip、req.protocol 取到真实客户端而不是 nginx 地址。
+app.set("trust proxy", "loopback, linklocal, uniquelocal");
+
 // BIGINT 主键在 JSON 中统一转为字符串，避免 JSON.stringify 抛错
 app.set("json replacer", (_key: string, value: unknown) =>
   typeof value === "bigint" ? value.toString() : value

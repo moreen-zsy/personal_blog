@@ -1,0 +1,52 @@
+# 这是手工配置时的参考模板。
+# 推荐直接运行：sudo bash deploy/install-host-nginx.sh <你的域名>
+# 脚本会按实际域名/证书路径生成 /etc/nginx/conf.d/00-personal_blog.conf
+#
+# 宿主机 nginx 作为 HTTPS 入口，容器 web 监听 127.0.0.1:8080
+# 安装位置：/etc/nginx/conf.d/00-personal_blog.conf
+# 放置前先把旧的同域名站点配置移走（备份，不要直接删），
+# 否则重复的 listen 443 / server_name 会互相覆盖。
+#
+# 容器侧需要在项目根 .env 中设置：
+#   WEB_BIND=127.0.0.1
+#   WEB_PORT=8080
+
+server {
+    listen 80;
+    server_name example.com www.example.com;
+
+    # certbot 续期校验必须由宿主机处理，不能转给容器
+    location /.well-known/acme-challenge/ {
+        root /var/www/html;
+    }
+
+    location / {
+        return 301 https://$host$request_uri;
+    }
+}
+
+server {
+    # 宿主机 nginx 1.21.5 使用这种写法；1.25.1+ 才支持单独的 http2 on;
+    listen 443 ssl http2;
+    server_name example.com www.example.com;
+
+    ssl_certificate     /etc/letsencrypt/live/example.com/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/example.com/privkey.pem;
+
+    # 用于确认请求确实命中了这份配置
+    add_header X-Edge personal_blog always;
+
+    # 书籍/封面上传，必须大于容器的 client_max_body_size
+    client_max_body_size 50m;
+
+    location / {
+        proxy_pass http://127.0.0.1:8080;
+        proxy_http_version 1.1;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_read_timeout 300s;
+        proxy_send_timeout 300s;
+    }
+}

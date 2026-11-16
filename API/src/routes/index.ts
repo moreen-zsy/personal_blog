@@ -27,7 +27,7 @@ router.get("/health", async (_req, res) => {
      *  is...
      * }
      */
-    if (health) {
+    if (Object.keys(health).length > 0) {
         // Redis hGetAll 返回的是字符串，需将 "1"/"0" 转换为 boolean， 可以使用toBoolean(), 0是假值。
         res.json({
             code: 0,
