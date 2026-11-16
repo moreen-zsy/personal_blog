@@ -1,0 +1,1 @@
+import{_ as e,j as t}from"../vendor/vendor-e1pfc7nE.js";import{t as n}from"../index-BpKT2lHB.js";var r={};function i(n,r){return t(),e(`h1`,null,`管理员后端`)}var a=n(r,[[`render`,i]]);export{a as default};

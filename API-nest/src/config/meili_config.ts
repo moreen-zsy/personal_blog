@@ -58,6 +58,15 @@ export function articleIndex() {
  * - 不存在则创建（显式指定 primaryKey，避免多 id 字段推断失败）
  * - 已存在但 primaryKey 不正确时删除重建
  */
+function isIndexNotFound(err: any): boolean {
+    // meilisearch 0.60 把错误码放在 cause 里，同时保留 HTTP 404 兜底
+    return (
+        err?.code === "index_not_found" ||
+        err?.cause?.code === "index_not_found" ||
+        err?.response?.status === 404
+    );
+}
+
 async function ensureIndexExists(): Promise<void> {
     let exists = true;
     let primaryKey: string | undefined;
@@ -65,7 +74,7 @@ async function ensureIndexExists(): Promise<void> {
         const raw = await meiliClient.getRawIndex(ARTICLE_INDEX);
         primaryKey = raw.primaryKey;
     } catch (err: any) {
-        if (err?.code === "index_not_found") {
+        if (isIndexNotFound(err)) {
             exists = false;
         } else {
             throw err;
